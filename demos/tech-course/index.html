@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معسكر بناء منتجات الويب — نموذج عرض تفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0C0A;
+      --panel: #141512;
+      --border: #262823;
+      --text: #F2F2EE;
+      --muted: #9A9E94;
+      --accent: #C6FF4A;
+      --accent-ink: #0B0C0A;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .mono {
+      font-family: "IBM Plex Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo Notice Bar */
+    .demo-bar {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 0;
+    }
+
+    .demo-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-bar a {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .brand-square {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 22px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--text);
+      border-color: var(--text);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: transparent;
+    }
+
+    .section {
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      border-right: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+
+    .hero-main {
+      padding: 68px 40px;
+      border-left: 1px solid var(--border);
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 4px 10px;
+      margin-bottom: 20px;
+    }
+
+    .hero-main h1 {
+      margin: 0 0 18px;
+      font-size: clamp(30px, 4.4vw, 48px);
+      line-height: 1.22;
+    }
+
+    .hero-main p {
+      margin: 0 0 28px;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-specs {
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-item {
+      padding: 22px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .spec-item:last-child {
+      border-bottom: none;
+    }
+
+    .spec-key {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .spec-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Curriculum Matrix Accordion */
+    .section-pad {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 32px);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .accordion {
+      border: 1px solid var(--border);
+      background: var(--panel);
+    }
+
+    .acc-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .acc-item:last-child {
+      border-bottom: none;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 76px 1fr 110px 32px;
+      gap: 16px;
+      align-items: center;
+      text-align: right;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .acc-trigger:hover {
+      background: #1B1D18;
+    }
+
+    .acc-num {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .acc-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .acc-meta {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .acc-icon {
+      display: flex;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .acc-panel {
+      display: none;
+      padding: 0 24px 22px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .acc-item.open .acc-panel {
+      display: block;
+    }
+
+    .syllabus-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    .syllabus-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .syllabus-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .syllabus-table td:first-child {
+      width: 64px;
+      color: var(--accent);
+    }
+
+    .syllabus-table td:last-child {
+      width: 100px;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    /* Pricing & FAQ Grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      border: 1px solid var(--border);
+    }
+
+    .pricing-box {
+      background: var(--panel);
+      padding: 36px;
+      border-left: 1px solid var(--border);
+    }
+
+    .price-figure {
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+      margin: 12px 0 6px;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .feature-list li {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .faq-box {
+      padding: 36px;
+      background: var(--bg);
+    }
+
+    .faq-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 26px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main {
+        padding: 40px 24px;
+        border-left: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .pricing-box {
+        border-left: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .acc-trigger {
+        grid-template-columns: 58px 1fr 28px;
+      }
+
+      .acc-meta {
+        display: none;
+      }
+
+      .nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="container demo-bar-inner">
+      <span><strong>نموذج عرض تفاعلي</strong> — صفحة معسكر تدريبي / منتج رقمي (محتوى وأسعار توضيحية).</span>
+      <a href="../../index.html">العودة إلى معرض الأعمال</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-square" aria-hidden="true"></span>
+        <span>معسكر مسار</span>
+      </a>
+      <nav class="nav" aria-label="أقسام الصفحة">
+        <a href="#curriculum">المنهج</a>
+        <a href="#enroll">الرسوم</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+      <a href="#enroll" class="btn">التسجيل (معاينة)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <span class="hero-label">برنامج عملي — 4 أسابيع</span>
+            <h1>تعلّم بناء صفحات هبوط وبيعها كخدمة رقمية متكاملة</h1>
+            <p>
+              منهج تطبيقي يأخذك من تخطيط المحتوى وتنظيم الواجهة وحتى نشر الصفحة على استضافة مجانية وتسليمها للعميل باحترافية.
+            </p>
+            <div class="hero-actions">
+              <a href="#enroll" class="btn">احجز مقعدك</a>
+              <a href="#curriculum" class="btn btn-outline">استعراض المنهج</a>
+            </div>
+          </div>
+          <aside class="hero-specs" aria-label="مواصفات المعسكر">
+            <div class="spec-item">
+              <span class="spec-key">المدة الإجمالية</span>
+              <span class="spec-val mono">4 WEEKS</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-key">عدد الوحدات</span>
+              <span class="spec-val mono">04 UNITS</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-key">مشاريع تطبيقية</span>
+              <span class="spec-val mono">03 DEMOS</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-key">نمط التعلم</span>
+              <span class="spec-val">عملي مسجل</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="curriculum" class="section section-pad">
+      <div class="container">
+        <div class="section-head">
+          <h2>مصفوفة المنهج الدراسي</h2>
+          <p>اضغط على أي وحدة لفتح جدول الدروس والمخرجات التطبيقية.</p>
+        </div>
+
+        <div class="accordion">
+          <div class="acc-item open">
+            <button type="button" class="acc-trigger" aria-expanded="true">
+              <span class="acc-num mono">UNIT 01</span>
+              <span class="acc-title">هيكلة العرض وكتابة محتوى صفحة الهبوط</span>
+              <span class="acc-meta mono">3 LESSONS</span>
+              <span class="acc-icon mono">−</span>
+            </button>
+            <div class="acc-panel">
+              <table class="syllabus-table">
+                <tr>
+                  <td class="mono">01.1</td>
+                  <td>فهم هدف الصفحة وتحديد الجمهور المستهدف</td>
+                  <td class="mono">18 MIN</td>
+                </tr>
+                <tr>
+                  <td class="mono">01.2</td>
+                  <td>صياغة العنوان الرئيسي والعرض الواضح بدون حشو</td>
+                  <td class="mono">22 MIN</td>
+                </tr>
+                <tr>
+                  <td class="mono">01.3</td>
+                  <td>توزيع الأقسام من المقدمة حتى زر اتخاذ القرار</td>
+                  <td class="mono">25 MIN</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span class="acc-num mono">UNIT 02</span>
+              <span class="acc-title">التصميم البصري وبناء الواجهة المتجاوبة</span>
+              <span class="acc-meta mono">3 LESSONS</span>
+              <span class="acc-icon mono">+</span>
+            </button>
+            <div class="acc-panel">
+              <table class="syllabus-table">
+                <tr>
+                  <td class="mono">02.1</td>
+                  <td>اختيار الألوان والخطوط العربية المناسبة لقطاع العميل</td>
+                  <td class="mono">20 MIN</td>
+                </tr>
+                <tr>
+                  <td class="mono">02.2</td>
+                  <td>بناء تخطيط RTL نظيف يعمل على الجوال أولاً</td>
+                  <td class="mono">35 MIN</td>
+                </tr>
+                <tr>
+                  <td class="mono">02.3</td>
+                  <td>إضافة التفاعلات الخفيفة (فلاتر، نماذج، قوائم مطوية)</td>
+                  <td class="mono">28 MIN</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span class="acc-num mono">UNIT 03</span>
+              <span class="acc-title">النشر المجاني وربط الدومين</span>
+              <span class="acc-meta mono">2 LESSONS</span>
+              <span class="acc-icon mono">+</span>
+            </button>
+            <div class="acc-panel">
+              <table class="syllabus-table">
+                <tr>
+                  <td class="mono">03.1</td>
+                  <td>رفع الصفحات على استضافة مجانية سريعة وموثوقة</td>
+                  <td class="mono">15 MIN</td>
+                </tr>
+                <tr>
+                  <td class="mono">03.2</td>
+                  <td>اختبار السرعة والتوافق مع شاشات الجوال قبل التسليم</td>
+                  <td class="mono">20 MIN</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span class="acc-num mono">UNIT 04</span>
+              <span class="acc-title">التسعير والوصول لأول عميل</span>
+              <span class="acc-meta mono">2 LESSONS</span>
+              <span class="acc-icon mono">+</span>
+            </button>
+            <div class="acc-panel">
+              <table class="syllabus-table">
+                <tr>
+                  <td class="mono">04.1</td>
+                  <td>تجهيز 3 نماذج عرض واضحة وباقات أسعار متدرجة</td>
+                  <td class="mono">24 MIN</td>
+                </tr>
+                <tr>
+                  <td class="mono">04.2</td>
+                  <td>تقديم عروض احترافية على المنصات والتواصل المباشر</td>
+                  <td class="mono">26 MIN</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="enroll" class="section section-pad">
+      <div class="container">
+        <div class="split-grid">
+          <div class="pricing-box">
+            <span class="hero-label" style="margin-bottom:8px;">رسوم الاشتراك (نموذج عرض)</span>
+            <div class="price-figure mono">490 SAR</div>
+            <div style="font-size:14px;color:var(--muted);">دفعة واحدة — وصول دائم للمحتوى المسجل</div>
+            <ul class="feature-list">
+              <li><span class="mono" style="color:var(--accent);">+</span><span>جميع الوحدات المسجلة والملفات المصدرية</span></li>
+              <li><span class="mono" style="color:var(--accent);">+</span><span>3 قوالب صفحات هبوط عربية جاهزة للتعديل</span></li>
+              <li><span class="mono" style="color:var(--accent);">+</span><span>قائمة تحقق لتسليم المشاريع للعملاء</span></li>
+              <li><span class="mono" style="color:var(--accent);">+</span><span>نماذج تواصل وعروض أسعار قابلة للتخصيص</span></li>
+            </ul>
+            <a href="../../index.html#contact" class="btn" style="width:100%;">إتمام التسجيل (عودة للمعرض)</a>
+          </div>
+
+          <div class="faq-box" id="faq">
+            <h2 style="margin:0 0 12px;font-size:26px;">الأسئلة الشائعة</h2>
+            <div class="faq-item">
+              <h3>هل أحتاج خبرة برمجية مسبقة؟</h3>
+              <p>لا، الشرح يبدأ من الأساسيات ويركز على خطوات عملية لبناء صفحات واضحة باستخدام أدوات الذكاء الاصطناعي.</p>
+            </div>
+            <div class="faq-item">
+              <h3>هل يلزم شراء استضافة أو برامج مدفوعة؟</h3>
+              <p>لا، جميع خطوات التطبيق والنشر تعتمد على خيارات مجانية ومناسبة للبداية بدون تكاليف شهرية.</p>
+            </div>
+            <div class="faq-item">
+              <h3>هل هذا المنتج متاح للشراء فعلاً؟</h3>
+              <p>لا، هذه الصفحة هي <strong>نموذج عرض تفاعلي</strong> لتوضيح شكل صفحات المنتجات الرقمية والدورات التدريبية.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>معسكر مسار — نموذج عرض تفاعلي لمنتج رقمي</span>
+      <a href="../../index.html">العودة إلى معرض الأعمال</a>
+    </div>
+  </footer>
+
+  <script>
+    const items = document.querySelectorAll('.acc-item');
+    items.forEach(item => {
+      const btn = item.querySelector('.acc-trigger');
+      const icon = item.querySelector('.acc-icon');
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        item.classList.toggle('open', !isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        icon.textContent = !isOpen ? '−' : '+';
+      });
+    });
+  </script>
+</body>
+</html>

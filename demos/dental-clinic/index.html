@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عيادة مدار لطب الأسنان — نموذج عرض تفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --bg-subtle: #F7F7F8;
+      --ink: #111111;
+      --ink-muted: #52525B;
+      --accent: #E4002B;
+      --accent-dark: #BA0023;
+      --line: #E4E4E7;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .demo-bar {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      padding: 10px 0;
+    }
+
+    .demo-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-bar a {
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .cross-mark {
+      width: 14px;
+      height: 14px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .cross-mark::before,
+    .cross-mark::after {
+      content: "";
+      position: absolute;
+      background: var(--accent);
+    }
+
+    .cross-mark::before {
+      width: 14px;
+      height: 4px;
+      top: 5px;
+      left: 0;
+    }
+
+    .cross-mark::after {
+      width: 4px;
+      height: 14px;
+      left: 5px;
+      top: 0;
+    }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: var(--bg);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .section {
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      border-right: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .hero-main {
+      padding: 68px 40px;
+      border-left: 1px solid var(--line);
+    }
+
+    .hero-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .hero-main h1 {
+      margin: 0 0 20px;
+      font-size: clamp(32px, 4.4vw, 50px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-main p {
+      margin: 0 0 28px;
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-side {
+      background: var(--bg-subtle);
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .side-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .hours-row span:last-child {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .emergency-note {
+      margin-top: 24px;
+      border-right: 3px solid var(--accent);
+      padding-right: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Treatments Index */
+    .section-pad {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 34px);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    .treatment-list {
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .treatment-row {
+      display: grid;
+      grid-template-columns: 76px 240px 1fr 140px;
+      gap: 20px;
+      padding: 24px;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .treatment-row:hover {
+      background: var(--bg-subtle);
+    }
+
+    .t-num {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .t-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .t-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .t-time {
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Booking Grid */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      border: 1px solid var(--line);
+    }
+
+    .booking-info {
+      padding: 40px;
+      background: var(--bg-subtle);
+      border-left: 1px solid var(--line);
+    }
+
+    .booking-info h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+    }
+
+    .booking-info p {
+      margin: 0 0 24px;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    .info-line {
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .info-line span:first-child {
+      color: var(--ink-muted);
+    }
+
+    .info-line span:last-child {
+      font-weight: 600;
+    }
+
+    .booking-form {
+      padding: 40px;
+      background: var(--bg);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--ink);
+    }
+
+    .confirmation-box {
+      display: none;
+      margin-top: 20px;
+      border: 1px solid var(--ink);
+      border-right: 4px solid var(--accent);
+      background: var(--bg-subtle);
+      padding: 16px 20px;
+      font-size: 14px;
+    }
+
+    .confirmation-box.show {
+      display: block;
+    }
+
+    footer {
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .booking-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main {
+        padding: 40px 24px;
+        border-left: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .booking-info {
+        border-left: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .treatment-row {
+        grid-template-columns: 52px 1fr;
+        gap: 8px 16px;
+      }
+
+      .t-desc,
+      .t-time {
+        grid-column: 2;
+        text-align: right;
+      }
+
+      .nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="container demo-bar-inner">
+      <span><strong>نموذج عرض تفاعلي</strong> — صفحة عيادة أسنان بنموذج حجز تجريبي (لا يُرسل بيانات فعلية).</span>
+      <a href="../../index.html">العودة إلى معرض الأعمال</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="cross-mark" aria-hidden="true"></span>
+        <span>عيادة مدار لطب الأسنان</span>
+      </a>
+      <nav class="nav" aria-label="أقسام الصفحة">
+        <a href="#treatments">الخدمات</a>
+        <a href="#hours">أوقات العمل</a>
+        <a href="#booking">حجز موعد</a>
+      </nav>
+      <a href="#booking" class="btn btn-accent">احجز موعداً</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div class="hero-kicker">رعاية أسنان دقيقة — نموذج عرض</div>
+            <h1>عناية واضحة بابتسامتك مع حجز موعد خلال دقيقة</h1>
+            <p>
+              فحوصات دورية، تنظيف الأسنان، تقويم، وعلاجات تجميلية بخطة علاج شفافة توضّح التكلفة والمدة قبل البدء.
+            </p>
+            <div class="hero-actions">
+              <a href="#booking" class="btn btn-accent">حجز استشارة أولية</a>
+              <a href="#treatments" class="btn btn-outline">استعراض العلاجات</a>
+            </div>
+          </div>
+          <aside class="hero-side" id="hours">
+            <div>
+              <h2 class="side-title">أوقات الدوام (توضيحية)</h2>
+              <div class="hours-row">
+                <span>السبت – الأربعاء</span>
+                <span>10:00 ص – 9:00 م</span>
+              </div>
+              <div class="hours-row">
+                <span>الخميس</span>
+                <span>10:00 ص – 5:00 م</span>
+              </div>
+              <div class="hours-row">
+                <span>الجمعة</span>
+                <span>مغلق</span>
+              </div>
+            </div>
+            <div class="emergency-note">
+              يمكن تخصيص هذا المربع لعرض رقم استقبال الطوارئ أو رابط موقع العيادة على خرائط جوجل.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="treatments" class="section section-pad">
+      <div class="container">
+        <div class="section-head">
+          <h2>فهرس العلاجات الأساسية</h2>
+          <p>تنظيم واضح للخدمات يساعد المريض على اختيار الموعد المناسب دون تشتيت.</p>
+        </div>
+        <div class="treatment-list">
+          <div class="treatment-row">
+            <div class="t-num">01</div>
+            <div class="t-title">الفحص وتنظيف الأسنان</div>
+            <p class="t-desc">كشف شامل للأسنان واللثة مع إزالة الجير والتلميع ونصائح للعناية اليومية.</p>
+            <div class="t-time">30 – 45 دقيقة</div>
+          </div>
+          <div class="treatment-row">
+            <div class="t-num">02</div>
+            <div class="t-title">تبييض الأسنان</div>
+            <p class="t-desc">جلسات تبييض مدروسة داخل العيادة بدرجات آمنة مع متابعة للحساسية.</p>
+            <div class="t-time">60 دقيقة</div>
+          </div>
+          <div class="treatment-row">
+            <div class="t-num">03</div>
+            <div class="t-title">الحشوات التجميلية</div>
+            <p class="t-desc">ترميم الأسنان المتضررة بحشوات بلون السن الطبيعي لتحقيق متانة ومظهر متناسق.</p>
+            <div class="t-time">45 دقيقة</div>
+          </div>
+          <div class="treatment-row">
+            <div class="t-num">04</div>
+            <div class="t-title">تقويم الأسنان</div>
+            <p class="t-desc">تقييم إطباق الأسنان ووضع خطة تقويم معدني أو شفاف مع متابعة شهرية.</p>
+            <div class="t-time">استشارة أولية</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="section section-pad">
+      <div class="container">
+        <div class="booking-grid">
+          <div class="booking-info">
+            <h2>احجز موعدك</h2>
+            <p>
+              هذا النموذج تفاعلي للمعاينة فقط: عند الضغط على تأكيد الطلب ستظهر رسالة تأكيد فورية داخل الصفحة بدون إرسال أي بيانات خارجية.
+            </p>
+            <div class="info-line">
+              <span>الموقع</span>
+              <span>[الحي / المدينة]</span>
+            </div>
+            <div class="info-line">
+              <span>هاتف الاستقبال</span>
+              <span>[رقم العيادة]</span>
+            </div>
+            <div class="info-line">
+              <span>التأمين الطبي</span>
+              <span>حسب اتفاقية العيادة</span>
+            </div>
+          </div>
+          <form class="booking-form" id="booking-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="patient-name">الاسم الكامل</label>
+                <input id="patient-name" name="name" type="text" placeholder="مثال: عبدالله السالم" required>
+              </div>
+              <div class="field">
+                <label for="patient-phone">رقم الجوال</label>
+                <input id="patient-phone" name="phone" type="tel" placeholder="05XXXXXXXX" required>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="service">نوع الخدمة</label>
+                <select id="service" name="service" required>
+                  <option value="الفحص وتنظيف الأسنان">الفحص وتنظيف الأسنان</option>
+                  <option value="تبييض الأسنان">تبييض الأسنان</option>
+                  <option value="الحشوات التجميلية">الحشوات التجميلية</option>
+                  <option value="استشارة تقويم الأسنان">استشارة تقويم الأسنان</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="period">الفترة المفضلة</label>
+                <select id="period" name="period" required>
+                  <option value="الفترة الصباحية">الفترة الصباحية (10 ص – 2 م)</option>
+                  <option value="الفترة المسائية">الفترة المسائية (4 م – 9 م)</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-accent" style="width:100%;">تأكيد طلب الموعد (معاينة)</button>
+            <div class="confirmation-box" id="confirmation-box" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>عيادة مدار لطب الأسنان — نموذج عرض تفاعلي</span>
+      <a href="../../index.html">العودة إلى معرض الأعمال</a>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('booking-form');
+    const confirmationBox = document.getElementById('confirmation-box');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('patient-name').value.trim();
+      const service = document.getElementById('service').value;
+      const period = document.getElementById('period').value;
+
+      confirmationBox.textContent = '';
+      const strong = document.createElement('strong');
+      strong.textContent = 'تم استلام طلب المعاينة بنجاح: ';
+      confirmationBox.appendChild(strong);
+      confirmationBox.appendChild(
+        document.createTextNode(`${name} — خدمة "${service}" في ${period}. (هذا تأكيد تجريبي لنموذج العرض ولا يُرسل أي بيانات.)`)
+      );
+      confirmationBox.classList.add('show');
+    });
+  </script>
+</body>
+</html>
