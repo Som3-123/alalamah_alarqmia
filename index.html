@@ -96,7 +96,6 @@
     .projects-grid > *,
     .pricing-grid > *,
     .contact-split > *,
-    .demos-strip > *,
     .section-header > *,
     .facts-bar > *,
     .flow-step > * {
@@ -325,6 +324,16 @@
       border-color: var(--line);
     }
 
+    .mobile-nav a.btn-primary,
+    .mobile-nav a.btn-primary:hover {
+      color: #FFFFFF;
+      background: var(--gradient);
+      background-origin: border-box;
+      background-clip: border-box;
+      border: 0;
+      text-shadow: 0 1px 3px rgba(17, 7, 38, 0.35);
+    }
+
     /* Section Defaults */
     .section {
       padding: 88px 0;
@@ -533,7 +542,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 12px;
       overflow: hidden;
       position: relative;
     }
@@ -542,24 +551,15 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 12px;
+      border-radius: 10px;
       pointer-events: none;
-    }
-
-    .ring-card-media.is-cover {
-      padding: 0;
-    }
-
-    .ring-card-media.is-cover img {
-      object-fit: cover;
-      border-radius: 0;
     }
 
     .ring-card-media.is-circle img {
       width: 130px;
       height: 130px;
       border-radius: 50%;
-      object-fit: cover;
+      object-fit: contain;
       border: 2px solid rgba(255, 255, 255, 0.16);
     }
 
@@ -611,16 +611,37 @@
     }
 
     .fact-cell {
-      padding: 18px 20px;
+      padding: 18px 18px;
       border-left: 1px solid var(--line);
       display: flex;
-      flex-direction: column;
-      gap: 3px;
-      text-align: center;
+      flex-direction: row;
+      align-items: center;
+      gap: 13px;
+      text-align: right;
     }
 
     .fact-cell:last-child {
       border-left: none;
+    }
+
+    .fact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--gradient-soft);
+      border: 1px solid rgba(52, 223, 200, 0.28);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fact-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
     }
 
     .fact-val {
@@ -749,27 +770,41 @@
     .stage-waf { background: #54212A; }
     .stage-skb { background: #111111; }
     .stage-asalya { background: #231108; }
+    .stage-tasbirah { background: #F4E9D6; }
+    .stage-burger { background: radial-gradient(circle, #331F14 0%, #1B100B 100%); }
 
     .client-logo-frame {
-      width: 152px;
-      height: 152px;
+      width: 172px;
+      height: 172px;
+      padding: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       border-radius: 20px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
-    }
-
-    .client-logo-frame.is-circle {
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      box-shadow: none;
     }
 
     .client-logo-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      border-radius: 14px;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.34));
+    }
+
+    .client-logo-frame.is-circle {
+      padding: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+    }
+
+    .client-logo-frame.is-circle img {
+      border-radius: 50%;
+      filter: none;
+      object-fit: contain;
     }
 
     .project-body {
@@ -836,274 +871,12 @@
       border-top: 1px solid var(--line);
     }
 
-    .project-domain {
-      font-size: 12px;
-      color: var(--ink-muted);
-      direction: ltr;
-      unicode-bidi: isolate;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      min-width: 0;
-    }
-
-    /* Extra Concept Demos Strip */
-    .extra-demos {
-      margin-top: 34px;
-      background: rgba(17, 7, 38, 0.58);
-      border: 1px dashed var(--line-strong);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-    }
-
-    .extra-demos-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .extra-demos-head h3 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .extra-demos-head span {
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    .demos-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .demo-mini {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .demo-mini:hover {
-      border-color: var(--blue);
-      background: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-
-    .demo-mini strong {
-      display: block;
-      font-family: "Cairo", sans-serif;
-      font-size: 14px;
-      color: var(--ink);
-    }
-
-    .demo-mini small {
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    /* ============================================================
-       02 — INTERACTIVE HOVER-PREVIEW SERVICES LIST (Video 1 Style)
-       ============================================================ */
-    .services-layout {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .services-list {
-      border-top: 1px solid var(--line-strong);
-    }
-
-    .service-row {
-      position: relative;
-      display: grid;
-      grid-template-columns: 56px 1fr auto;
-      gap: 14px 20px;
-      align-items: center;
-      padding: 26px 20px;
-      border-bottom: 1px solid var(--line);
-      cursor: pointer;
-      overflow: hidden;
-      transition: border-color 0.25s ease;
-      background: transparent;
-      text-align: right;
+    .project-actions .btn-primary {
       width: 100%;
-      color: inherit;
-      font-family: inherit;
-      border-left: 0;
-      border-right: 0;
-      border-top: 0;
-    }
-
-    .service-row::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(157, 120, 255, 0.16), rgba(77, 166, 247, 0.12), rgba(52, 223, 200, 0.18));
-      transform: scaleX(0);
-      transform-origin: right center;
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 0;
-    }
-
-    .service-row > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .service-row:hover::before,
-    .service-row.active::before {
-      transform: scaleX(1);
-    }
-
-    .service-row.active {
-      border-bottom-color: rgba(52, 223, 200, 0.45);
-    }
-
-    .service-idx {
-      font-family: "Cairo", sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
-      transition: color 0.25s ease;
-    }
-
-    .service-row.active .service-idx,
-    .service-row:hover .service-idx {
-      color: var(--cyan);
-    }
-
-    .service-name {
-      margin: 0;
-      font-family: "Cairo", sans-serif;
-      font-size: clamp(19px, 2.4vw, 25px);
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .service-desc-inline {
-      margin: 6px 0 0;
-      font-size: 14px;
-      color: var(--ink-muted);
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-height 0.35s ease, opacity 0.3s ease;
-    }
-
-    .service-row.active .service-desc-inline {
-      max-height: 110px;
-      opacity: 1;
-    }
-
-    .service-arrow {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line-strong);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink-muted);
-      transition: transform 0.28s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-      flex-shrink: 0;
-    }
-
-    .service-row.active .service-arrow,
-    .service-row:hover .service-arrow {
-      background: var(--gradient);
-      color: #120826;
-      border-color: transparent;
-      transform: rotate(-45deg);
-    }
-
-    /* Sticky 3D Service Preview Stage */
-    .service-preview-stage {
-      position: sticky;
-      top: 102px;
-      perspective: 1100px;
-    }
-
-    .service-preview-card {
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 26px 56px rgba(5, 2, 16, 0.55);
-      transform: rotateY(-6deg) rotateX(3deg);
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
-    }
-
-    .service-preview-card:hover {
-      transform: rotateY(0deg) rotateX(0deg) translateY(-4px);
-      border-color: var(--cyan);
-    }
-
-    .sp-media {
-      height: 210px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      position: relative;
-      border-bottom: 1px solid var(--line);
-      transition: background-color 0.35s ease;
-    }
-
-    .sp-media img {
-      max-height: 150px;
-      max-width: 82%;
-      border-radius: 16px;
-      object-fit: cover;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
-      transition: opacity 0.25s ease, transform 0.35s ease;
-    }
-
-    .sp-media.is-swapping img {
-      opacity: 0;
-      transform: scale(0.92);
-    }
-
-    .sp-body {
-      padding: 20px 22px 24px;
-    }
-
-    .sp-tag {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--cyan);
-      margin-bottom: 6px;
-    }
-
-    .sp-title {
-      margin: 0 0 8px;
-      font-size: 19px;
-      font-weight: 800;
-    }
-
-    .sp-text {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink-muted);
     }
 
     /* ============================================================
-       03 — SCROLL-DRAWN SVG PATH PROCESS (Video 3 Style)
+       02 — SCROLL-DRAWN SVG PATH PROCESS (Video 3 Style)
        ============================================================ */
     .flow-wrap {
       position: relative;
@@ -1273,12 +1046,25 @@
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
     }
 
-    .price-val span {
-      font-size: 15px;
-      font-weight: 600;
+    .sar-symbol {
+      width: 0.68em;
+      height: 0.76em;
+      display: inline-block;
+      vertical-align: -0.06em;
       color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .compare-table .sar-symbol {
+      width: 0.95em;
+      height: 1.05em;
+      vertical-align: -0.14em;
+      margin-inline-start: 3px;
     }
 
     .price-time {
@@ -1689,19 +1475,9 @@
       }
 
       .projects-grid,
-      .services-layout,
       .pricing-grid,
-      .contact-split,
-      .demos-strip {
+      .contact-split {
         grid-template-columns: 1fr;
-      }
-
-      .service-preview-stage {
-        position: static;
-      }
-
-      .service-preview-card {
-        transform: none;
       }
 
       .flow-svg {
@@ -1769,6 +1545,10 @@
         height: 238px;
       }
 
+      .ring-card-media {
+        padding: 8px;
+      }
+
       .ring-card-media.is-circle img {
         width: 82px;
         height: 82px;
@@ -1819,16 +1599,6 @@
       .project-actions {
         flex-direction: column;
         align-items: stretch;
-      }
-
-      .project-domain {
-        text-align: center;
-      }
-
-      .service-row {
-        grid-template-columns: 40px 1fr 34px;
-        padding: 20px 12px;
-        gap: 10px 12px;
       }
 
       .contact-split {
@@ -1908,7 +1678,6 @@
 
       <nav class="nav-links" aria-label="التنقل الرئيسي">
         <a href="#work">أعمالنا</a>
-        <a href="#services">خدماتنا</a>
         <a href="#process">آلية العمل</a>
         <a href="#pricing">الباقات</a>
         <a href="#contact">تواصل معنا</a>
@@ -1933,7 +1702,6 @@
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="قائمة الجوال">
       <a href="#work">أعمالنا الحقيقية</a>
-      <a href="#services">خدماتنا</a>
       <a href="#process">آلية العمل</a>
       <a href="#pricing">الباقات والأسعار</a>
       <a href="#contact">تواصل معنا</a>
@@ -1978,7 +1746,7 @@
         <div class="carousel-3d-wrap" id="carousel-stage" aria-label="عرض ثلاثي الأبعاد للأعمال">
           <div class="carousel-3d-ring" id="carousel-ring">
             <a href="https://som3-123.github.io/shobak7/" target="_blank" rel="noopener noreferrer" class="ring-card" style="--i:0" draggable="false">
-              <div class="ring-card-media is-cover stage-shobak">
+              <div class="ring-card-media stage-shobak">
                 <img src="assets/clients/shobak7.jpg" alt="مطعم شباك 7" draggable="false">
               </div>
               <div class="ring-card-foot">
@@ -1988,7 +1756,7 @@
             </a>
 
             <a href="https://som3-123.github.io/WAF-CAFE/" target="_blank" rel="noopener noreferrer" class="ring-card" style="--i:1" draggable="false">
-              <div class="ring-card-media is-cover stage-waf">
+              <div class="ring-card-media stage-waf">
                 <img src="assets/clients/waf.png" alt="واف كافيه" draggable="false">
               </div>
               <div class="ring-card-foot">
@@ -1997,13 +1765,13 @@
               </div>
             </a>
 
-            <a href="#work" class="ring-card" style="--i:2" draggable="false">
-              <div class="ring-card-media is-cover" style="background:#1B0D3B;">
-                <img src="assets/banner.jpg" alt="العلامة الرقمية" draggable="false">
+            <a href="https://som3-123.github.io/tasbirah-wastikana/" target="_blank" rel="noopener noreferrer" class="ring-card" style="--i:2" draggable="false">
+              <div class="ring-card-media stage-tasbirah">
+                <img src="assets/clients/tasbirah.jpg" alt="تصبيرة واستكانة" draggable="false">
               </div>
               <div class="ring-card-foot">
-                <strong>العلامة الرقمية</strong>
-                <span>هوية</span>
+                <strong>تصبيرة واستكانة</strong>
+                <span>منيو</span>
               </div>
             </a>
 
@@ -2027,41 +1795,71 @@
               </div>
             </a>
 
-            <a href="#services" class="ring-card" style="--i:5" draggable="false">
-              <div class="ring-card-media" style="background:linear-gradient(145deg,#261452,#14082E);">
-                <img src="assets/logo-icon.jpg" alt="تطبيقات PWA" draggable="false">
+            <a href="https://som3-123.github.io/BURGER-AL-DOBA/" target="_blank" rel="noopener noreferrer" class="ring-card" style="--i:5" draggable="false">
+              <div class="ring-card-media stage-burger">
+                <img src="assets/clients/burger-aldoba.png" alt="برجر الدبا" draggable="false">
               </div>
               <div class="ring-card-foot">
-                <strong>تطبيقات PWA</strong>
-                <span>سريعة</span>
+                <strong>برجر الدبا</strong>
+                <span>طلب مباشر</span>
               </div>
             </a>
           </div>
         </div>
 
         <p class="ring-hint">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
           <span>اسحب الحلقة يميناً أو يساراً للتدوير أو اضغط على أي مشروع لفتحه</span>
         </p>
 
         <div class="facts-bar reveal-3d" aria-label="ملخص الخدمة">
           <div class="fact-cell">
-            <span class="fact-val">4 مشاريع منشورة</span>
-            <span class="fact-label">روابط حقيقية تعمل الآن</span>
+            <span class="fact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+              </svg>
+            </span>
+            <div class="fact-content">
+              <span class="fact-val">6 مشاريع منشورة</span>
+              <span class="fact-label">روابط حقيقية تعمل الآن</span>
+            </div>
           </div>
           <div class="fact-cell">
-            <span class="fact-val">توافق كامل RTL</span>
-            <span class="fact-label">تصميم مريح على الجوال والكمبيوتر</span>
+            <span class="fact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </span>
+            <div class="fact-content">
+              <span class="fact-val">توافق كامل RTL</span>
+              <span class="fact-label">تصميم مريح على الجوال والكمبيوتر</span>
+            </div>
           </div>
           <div class="fact-cell">
-            <span class="fact-val">طلب مباشر واتساب</span>
-            <span class="fact-label">سلة ذكية وترتيب فوري للطلبات</span>
+            <span class="fact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </span>
+            <div class="fact-content">
+              <span class="fact-val">طلب مباشر واتساب</span>
+              <span class="fact-label">سلة ذكية وترتيب فوري للطلبات</span>
+            </div>
           </div>
           <div class="fact-cell">
-            <span class="fact-val">2 إلى 5 أيام</span>
-            <span class="fact-label">متوسط مدة التصميم والتسليم</span>
+            <span class="fact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <div class="fact-content">
+              <span class="fact-val">من 2 إلى 5 أيام</span>
+              <span class="fact-label">متوسط مدة التصميم والتسليم</span>
+            </div>
           </div>
         </div>
       </div>
@@ -2072,8 +1870,10 @@
       <div class="marquee-track">
         <span class="marquee-item">مطعم شباك 7 • SHOBAK 7 <span class="marquee-sep"></span></span>
         <span class="marquee-item">واف كافيه • WAF CAFÉ <span class="marquee-sep"></span></span>
+        <span class="marquee-item">تصبيرة واستكانة • TASBIRAH <span class="marquee-sep"></span></span>
         <span class="marquee-item">سَكَب كافيه • SKB Cafe <span class="marquee-sep"></span></span>
         <span class="marquee-item">عسلية • ASALYA <span class="marquee-sep"></span></span>
+        <span class="marquee-item">برجر الدبا • BURGER AL DOBA <span class="marquee-sep"></span></span>
         <span class="marquee-item">تطبيقات منيو PWA <span class="marquee-sep"></span></span>
         <span class="marquee-item">طلب مباشر عبر واتساب <span class="marquee-sep"></span></span>
         <span class="marquee-item">أنظمة ولاء QR <span class="marquee-sep"></span></span>
@@ -2081,8 +1881,10 @@
         <!-- Duplicate for seamless loop -->
         <span class="marquee-item">مطعم شباك 7 • SHOBAK 7 <span class="marquee-sep"></span></span>
         <span class="marquee-item">واف كافيه • WAF CAFÉ <span class="marquee-sep"></span></span>
+        <span class="marquee-item">تصبيرة واستكانة • TASBIRAH <span class="marquee-sep"></span></span>
         <span class="marquee-item">سَكَب كافيه • SKB Cafe <span class="marquee-sep"></span></span>
         <span class="marquee-item">عسلية • ASALYA <span class="marquee-sep"></span></span>
+        <span class="marquee-item">برجر الدبا • BURGER AL DOBA <span class="marquee-sep"></span></span>
         <span class="marquee-item">تطبيقات منيو PWA <span class="marquee-sep"></span></span>
         <span class="marquee-item">طلب مباشر عبر واتساب <span class="marquee-sep"></span></span>
         <span class="marquee-item">أنظمة ولاء QR <span class="marquee-sep"></span></span>
@@ -2098,7 +1900,7 @@
           <div>
             <span class="section-eyebrow">معرض الأعمال المنشورة</span>
             <h2 class="section-title">أعمالنا الحقيقية للمطاعم والكافيهات</h2>
-            <p class="section-sub">أربعة مشاريع فعلية منشورة على الإنترنت وتعمل مباشرة الآن — اضغط على أي مشروع لتجربته بنفسك على جوالك أو جهازك.</p>
+            <p class="section-sub">ستة مشاريع فعلية منشورة على الإنترنت وتعمل مباشرة الآن — اضغط على أي مشروع لتجربته بنفسك على جوالك أو جهازك.</p>
           </div>
         </div>
 
@@ -2131,7 +1933,6 @@
                     <line x1="10" y1="14" x2="21" y2="3"/>
                   </svg>
                 </a>
-                <span class="project-domain">som3-123.github.io/shobak7</span>
               </div>
             </div>
           </article>
@@ -2164,7 +1965,6 @@
                     <line x1="10" y1="14" x2="21" y2="3"/>
                   </svg>
                 </a>
-                <span class="project-domain">som3-123.github.io/WAF-CAFE</span>
               </div>
             </div>
           </article>
@@ -2197,7 +1997,6 @@
                     <line x1="10" y1="14" x2="21" y2="3"/>
                   </svg>
                 </a>
-                <span class="project-domain">som3-123.github.io/skb-cafe</span>
               </div>
             </div>
           </article>
@@ -2229,150 +2028,80 @@
                     <line x1="10" y1="14" x2="21" y2="3"/>
                   </svg>
                 </a>
-                <span class="project-domain">som3-123.github.io/ASALYA</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card tilt-3d reveal-3d" style="--reveal-delay:240ms">
+            <div class="project-stage stage-tasbirah">
+              <span class="project-stage-tag"><span class="live-dot" aria-hidden="true"></span><span>مشروع منشور</span></span>
+              <div class="client-logo-frame">
+                <img src="assets/clients/tasbirah.jpg" alt="شعار تصبيرة واستكانة" loading="lazy">
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3 class="project-title">تصبيرة واستكانة</h3>
+                <span class="project-latin">TASBIRAH</span>
+              </div>
+              <p class="project-desc">منيو إلكتروني تفاعلي بطابع عربي دافئ وتجربة تصفح مريحة على الجوال مع إمكانية الطلب المباشر عبر واتساب.</p>
+              <div class="tag-list">
+                <span class="tag">منيو إلكتروني</span>
+                <span class="tag">طلب مباشر واتساب</span>
+                <span class="tag">توافق الجوال RTL</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://som3-123.github.io/tasbirah-wastikana/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  <span>معاينة الموقع المباشر</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card tilt-3d reveal-3d" style="--reveal-delay:280ms">
+            <div class="project-stage stage-burger">
+              <span class="project-stage-tag"><span class="live-dot" aria-hidden="true"></span><span>مشروع منشور</span></span>
+              <div class="client-logo-frame">
+                <img src="assets/clients/burger-aldoba.png" alt="شعار برجر الدبا" loading="lazy">
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3 class="project-title">برجر الدبا</h3>
+                <span class="project-latin">BURGER AL DOBA</span>
+              </div>
+              <p class="project-desc">منيو مطعم تفاعلي يعكس الهوية البصرية للمشروع مع تجربة جوال سريعة وطلب مباشر عبر واتساب.</p>
+              <div class="tag-list">
+                <span class="tag">منيو مطعم</span>
+                <span class="tag">طلب مباشر واتساب</span>
+                <span class="tag">تجربة جوال سريعة</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://som3-123.github.io/BURGER-AL-DOBA/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  <span>معاينة الموقع المباشر</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                </a>
               </div>
             </div>
           </article>
         </div>
-
-        <div class="extra-demos reveal-3d">
-          <div class="extra-demos-head">
-            <h3>نماذج عرض إضافية لقطاعات أخرى</h3>
-            <span>نماذج توضيحية تفاعلية (Concept Demos) لاستعراض أساليب تصميم متنوعة</span>
-          </div>
-          <div class="demos-strip">
-            <a href="demos/dental-clinic/index.html" class="demo-mini">
-              <div>
-                <strong>عيادة مدار لطب الأسنان</strong>
-                <small>نموذج عرض — حجز مواعيد</small>
-              </div>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34DFC8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 12H5M12 19l-7-7 7-7"/>
-              </svg>
-            </a>
-            <a href="demos/tech-course/index.html" class="demo-mini">
-              <div>
-                <strong>معسكر بناء منتجات الويب</strong>
-                <small>نموذج عرض — منتج رقمي / دورة</small>
-              </div>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4DA6F7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 12H5M12 19l-7-7 7-7"/>
-              </svg>
-            </a>
-            <a href="demos/coffee-roastery/index.html" class="demo-mini">
-              <div>
-                <strong>محمصة أثر للقهوة المختصة</strong>
-                <small>نموذج عرض — متجر محاصيل</small>
-              </div>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9D78FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 12H5M12 19l-7-7 7-7"/>
-              </svg>
-            </a>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- 02 Interactive Hover-Preview Services List -->
-    <section id="services" class="section">
-      <div class="container">
-        <div class="section-header reveal-3d">
-          <span class="section-num">02</span>
-          <div>
-            <span class="section-eyebrow">خدماتنا التفاعلية</span>
-            <h2 class="section-title">كل ما يحتاجه مشروعك الرقمي في مكان واحد</h2>
-            <p class="section-sub">مرّر المؤشر أو اضغط على أي خدمة لمعاينة مثال حقيقي لها مباشرة.</p>
-          </div>
-        </div>
-
-        <div class="services-layout">
-          <div class="services-list reveal-3d" id="services-list">
-            <button type="button" class="service-row active"
-              data-img="assets/clients/shobak7.jpg"
-              data-bg="#781329"
-              data-tag="الأكثر طلباً للمطاعم والكافيهات"
-              data-title="المنيو الإلكتروني التفاعلي (PWA)"
-              data-desc="تطبيق ويب سريع قابل للتثبيت على آيفون وأندرويد مع أقسام، بحث، سلة طلبات، تخصيص إضافات، ورسالة مرتبة تصل مباشرة إلى واتساب.">
-              <span class="service-idx">01</span>
-              <span>
-                <span class="service-name">المنيو الإلكتروني التفاعلي (PWA)</span>
-                <span class="service-desc-inline">سلة طلبات ذكية وتخصيص إضافات وإرسال مرتب مباشرة عبر واتساب مع قابلية التثبيت كتطبيق على الجوال.</span>
-              </span>
-              <span class="service-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-              </span>
-            </button>
-
-            <button type="button" class="service-row"
-              data-img="assets/clients/asalya.jpg"
-              data-bg="#231108"
-              data-tag="للحملات الإعلانية ومتاجر سلة وزد"
-              data-title="صفحات الهبوط عالية التحويل"
-              data-desc="صفحات مركّزة وسريعة مخصصة لمنتج أو عرض واحد تُوجّه زوار تيك توك وسناب وإنستغرام مباشرة نحو زر الطلب أو الشراء.">
-              <span class="service-idx">02</span>
-              <span>
-                <span class="service-name">صفحات الهبوط للمتاجر والإعلانات</span>
-                <span class="service-desc-inline">عرض مقنع وسريع لمنتجك الأساسي يقلّل التشتيت ويرفع فرص تحول الزائر إلى طلب فعلي.</span>
-              </span>
-              <span class="service-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-              </span>
-            </button>
-
-            <button type="button" class="service-row"
-              data-img="assets/banner.jpg"
-              data-bg="#1B0D3B"
-              data-tag="للشركات والعيادات والمكاتب"
-              data-title="المواقع التعريفية الاحترافية"
-              data-desc="مواقع عربية نظيفة من 3 إلى 5 صفحات تعكس هوية مشروعك وتنظم الخدمات وأوقات الدوام ونماذج الحجز والاستفسار.">
-              <span class="service-idx">03</span>
-              <span>
-                <span class="service-name">المواقع التعريفية للشركات والعيادات</span>
-                <span class="service-desc-inline">حضور رسمي موثوق يشمل الخدمات، الخريطة، ساعات العمل، ونماذج حجز واستفسار متجاوبة.</span>
-              </span>
-              <span class="service-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-              </span>
-            </button>
-
-            <button type="button" class="service-row"
-              data-img="assets/clients/waf.png"
-              data-bg="#54212A"
-              data-tag="احتفاظ بالعملاء وتكرار الشراء"
-              data-title="أنظمة الولاء والـ QR وربط واتساب"
-              data-desc="بطاقات ولاء رقمية للأكواب والنقاط برمز QR، مع تجهيز Apple وGoogle Wallet ومزامنة سحابية فورية مثل مشروع واف كافيه.">
-              <span class="service-idx">04</span>
-              <span>
-                <span class="service-name">أنظمة الولاء والـ QR وربط واتساب</span>
-                <span class="service-desc-inline">حلول ولاء حديثة تجعل عميلك يرجع لك باستمرار دون الحاجة لتطبيقات معقدة أو كروت ورقية تضيع.</span>
-              </span>
-              <span class="service-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-              </span>
-            </button>
-          </div>
-
-          <aside class="service-preview-stage reveal-3d" style="--reveal-delay:120ms" aria-live="polite">
-            <div class="service-preview-card" id="sp-card">
-              <div class="sp-media" id="sp-media" style="background:#781329;">
-                <img id="sp-img" src="assets/clients/shobak7.jpg" alt="معاينة الخدمة">
-              </div>
-              <div class="sp-body">
-                <span class="sp-tag" id="sp-tag">الأكثر طلباً للمطاعم والكافيهات</span>
-                <h3 class="sp-title" id="sp-title">المنيو الإلكتروني التفاعلي (PWA)</h3>
-                <p class="sp-text" id="sp-text">تطبيق ويب سريع قابل للتثبيت على آيفون وأندرويد مع أقسام، بحث، سلة طلبات، تخصيص إضافات، ورسالة مرتبة تصل مباشرة إلى واتساب.</p>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 Process with Scroll-Drawn Glowing SVG Path -->
+    <!-- 02 Process with Scroll-Drawn Glowing SVG Path -->
     <section id="process" class="section">
       <div class="container">
         <div class="section-header reveal-3d">
-          <span class="section-num">03</span>
+          <span class="section-num">02</span>
           <div>
             <span class="section-eyebrow">آلية العمل</span>
             <h2 class="section-title">رحلة مشروعك في ثلاث خطوات واضحة</h2>
@@ -2430,11 +2159,11 @@
       </div>
     </section>
 
-    <!-- 04 Pricing -->
+    <!-- 03 Pricing -->
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-header reveal-3d">
-          <span class="section-num">04</span>
+          <span class="section-num">03</span>
           <div>
             <span class="section-eyebrow">الباقات والأسعار</span>
             <h2 class="section-title">أسعار واضحة بدون رسوم مخفية</h2>
@@ -2451,7 +2180,7 @@
           <div class="price-card tilt-3d reveal-3d" style="--reveal-delay:0ms">
             <h3>باقة صفحة الهبوط</h3>
             <p class="price-meta">للمتاجر، المنتجات الواحدة، وروابط البايو</p>
-            <div class="price-val">450 <span>ريال</span></div>
+            <div class="price-val">450 <svg class="sar-symbol" viewBox="0 0 1124.14 1256.39" fill="currentColor" aria-label="ريال سعودي" role="img"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg></div>
             <div class="price-time">مدة التسليم: 2 إلى 3 أيام عمل</div>
             <ul class="price-list">
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>صفحة هبوط كاملة حتى 5 أقسام رئيسية</span></li>
@@ -2466,7 +2195,7 @@
             <span class="featured-badge">الأكثر طلباً</span>
             <h3>باقة المنيو الإلكتروني PWA</h3>
             <p class="price-meta">الأنسب للمطاعم، الكافيهات، والمخابز</p>
-            <div class="price-val">950 <span>ريال</span></div>
+            <div class="price-val">950 <svg class="sar-symbol" viewBox="0 0 1124.14 1256.39" fill="currentColor" aria-label="ريال سعودي" role="img"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg></div>
             <div class="price-time">مدة التسليم: 3 إلى 5 أيام عمل</div>
             <ul class="price-list">
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>منيو تفاعلي بأقسام وبحث وتصفية سريعة</span></li>
@@ -2480,7 +2209,7 @@
           <div class="price-card tilt-3d reveal-3d" style="--reveal-delay:200ms">
             <h3>باقة الأعمال المتكاملة</h3>
             <p class="price-meta">للعلامات التجارية والعيادات والشركات</p>
-            <div class="price-val">1,650 <span>ريال</span></div>
+            <div class="price-val">1,650 <svg class="sar-symbol" viewBox="0 0 1124.14 1256.39" fill="currentColor" aria-label="ريال سعودي" role="img"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg></div>
             <div class="price-time">مدة التسليم: 5 إلى 7 أيام عمل</div>
             <ul class="price-list">
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>موقع تعريفي (3 إلى 5 صفحات) أو منيو متقدم</span></li>
@@ -2497,9 +2226,9 @@
             <thead>
               <tr>
                 <th>الميزة</th>
-                <th>باقة صفحة الهبوط (450 ر.س)</th>
-                <th class="col-featured">باقة المنيو PWA (950 ر.س)</th>
-                <th>باقة الأعمال (1,650 ر.س)</th>
+                <th>باقة صفحة الهبوط (450 <svg class="sar-symbol" viewBox="0 0 1124.14 1256.39" fill="currentColor" aria-label="ريال سعودي" role="img"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg>)</th>
+                <th class="col-featured">باقة المنيو PWA (950 <svg class="sar-symbol" viewBox="0 0 1124.14 1256.39" fill="currentColor" aria-label="ريال سعودي" role="img"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg>)</th>
+                <th>باقة الأعمال (1,650 <svg class="sar-symbol" viewBox="0 0 1124.14 1256.39" fill="currentColor" aria-label="ريال سعودي" role="img"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg>)</th>
               </tr>
             </thead>
             <tbody>
@@ -2545,12 +2274,12 @@
       </div>
     </section>
 
-    <!-- 05 Contact + Interactive 3D Hanging Lanyard Badge -->
+    <!-- 04 Contact + Interactive 3D Hanging Lanyard Badge -->
     <section id="contact" class="section" style="border-bottom:none;">
       <div class="container">
         <div class="contact-split reveal-3d">
           <div>
-            <span class="section-eyebrow">05 — تواصل معنا</span>
+            <span class="section-eyebrow">04 — تواصل معنا</span>
             <h2 class="contact-cta-title">لنصنع لمشروعك <span class="gradient-text">حضوراً لا يُنسى</span></h2>
             <p class="contact-cta-desc">أرسل لنا اسم مشروعك أو رابط حسابك، ونرد عليك بالعرض المناسب وتصور مبدئي سريع خلال نفس اليوم.</p>
             <a href="https://wa.me/966501370228?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D9%85%D9%86%D9%8A%D9%88%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D8%B9%D8%A8%D8%B1%20%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
@@ -2638,7 +2367,7 @@
         <img src="assets/logo-icon.jpg" alt="شعار العلامة الرقمية" width="30" height="30">
         <span><strong>العلامة الرقمية</strong> — الجيل القادم من تطور التكنولوجيا</span>
       </div>
-      <span>المشاريع الأربعة الرئيسية أعمال حقيقية منشورة، والروابط الإضافية في القسم السفلي نماذج عرض تفاعلية.</span>
+      <span>جميع المشاريع الستة المعروضة أعمال حقيقية منشورة وتعمل مباشرة على الإنترنت.</span>
     </div>
   </footer>
 
@@ -2679,45 +2408,6 @@
       cardsBtn.setAttribute('aria-selected', 'false');
       tableView.classList.remove('hidden');
       cardsView.classList.add('hidden');
-    });
-
-    // Interactive Hover-Preview Services List
-    const serviceRows = Array.from(document.querySelectorAll('.service-row'));
-    const spMedia = document.getElementById('sp-media');
-    const spImg = document.getElementById('sp-img');
-    const spTag = document.getElementById('sp-tag');
-    const spTitle = document.getElementById('sp-title');
-    const spText = document.getElementById('sp-text');
-    let swapTimer = null;
-
-    const activateServiceRow = (row) => {
-      if (row.classList.contains('active')) return;
-      serviceRows.forEach((r) => r.classList.remove('active'));
-      row.classList.add('active');
-
-      const img = row.dataset.img;
-      const bg = row.dataset.bg;
-      const tag = row.dataset.tag;
-      const title = row.dataset.title;
-      const desc = row.dataset.desc;
-
-      spMedia.classList.add('is-swapping');
-      clearTimeout(swapTimer);
-      swapTimer = setTimeout(() => {
-        spImg.src = img;
-        spMedia.style.background = bg;
-        spTag.textContent = tag;
-        spTitle.textContent = title;
-        spText.textContent = desc;
-        spMedia.classList.remove('is-swapping');
-      }, 150);
-    };
-
-    serviceRows.forEach((row) => {
-      row.addEventListener('click', () => activateServiceRow(row));
-      row.addEventListener('pointerenter', (e) => {
-        if (e.pointerType === 'mouse') activateServiceRow(row);
-      });
     });
 
     // Motion & 3D Engine (respects prefers-reduced-motion)
