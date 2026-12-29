@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_SA">
   <meta property="og:title" content="العلامة الرقمية — تصميم المواقع والمنيو الإلكتروني (PWA)">
-  <meta property="og:description" content="استعرض أعمالنا الحقيقية المنشورة للمطاعم والكافيهات واطلب صفحتك أو منيو مشروعك التفاعلي مباشرة عبر واتساب.">
+  <meta property="og:description" content="استعرض أعمالنا الحقيقية المنشورة للمطاعم والكافيهات بتجربة تفاعلية ثلاثية الأبعاد، واطلب صفحتك أو منيو مشروعك عبر واتساب.">
   <meta property="og:image" content="./assets/banner.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="العلامة الرقمية — تصميم المواقع والمنيو الإلكتروني">
@@ -32,7 +32,7 @@
   <style>
     :root {
       --bg: #1B0D3B;
-      --bg-deep: #13082C;
+      --bg-deep: #110726;
       --surface: #25144D;
       --surface-hover: #2E1A5E;
       --ink: #FFFFFF;
@@ -46,6 +46,9 @@
       --gradient-soft: linear-gradient(135deg, rgba(52, 223, 200, 0.14) 0%, rgba(77, 166, 247, 0.12) 52%, rgba(157, 120, 255, 0.16) 100%);
       --radius: 16px;
       --radius-sm: 10px;
+      --ring-radius: 300px;
+      --ring-card-w: 220px;
+      --ring-card-h: 256px;
     }
 
     *, *::before, *::after {
@@ -71,52 +74,39 @@
       width: 100%;
     }
 
-    /* Prevent grid & flex children from forcing horizontal overflow */
-    .hero-grid > *,
-    .projects-grid > *,
-    .services-grid > *,
-    .pricing-grid > *,
-    .process-grid > *,
-    .contact-card > *,
-    .demos-strip > *,
-    .section-header > * {
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    /* Top 3D Scroll Progress Bar */
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      inset-inline: 0;
-      height: 3px;
-      z-index: 120;
-      background: var(--gradient);
-      transform-origin: right center;
-      transform: scaleX(0);
-      pointer-events: none;
-    }
-
-    /* Subtle geometric pattern derived from the modular logo */
+    /* Ambient deep indigo geometric background */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: -1;
-      opacity: 0.35;
+      opacity: 0.4;
       background-image:
-        radial-gradient(circle at 82% 8%, rgba(52, 223, 200, 0.16) 0%, transparent 38%),
-        radial-gradient(circle at 14% 26%, rgba(157, 120, 255, 0.18) 0%, transparent 42%),
-        radial-gradient(circle at 75% 78%, rgba(77, 166, 247, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 82% 8%, rgba(52, 223, 200, 0.17) 0%, transparent 38%),
+        radial-gradient(circle at 12% 28%, rgba(157, 120, 255, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 76% 78%, rgba(77, 166, 247, 0.15) 0%, transparent 40%),
         linear-gradient(to left, rgba(184, 168, 217, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(184, 168, 217, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 60px 60px, 60px 60px;
+    }
+
+    /* Prevent grid & flex children from pushing viewport wider */
+    .hero-grid > *,
+    .projects-grid > *,
+    .pricing-grid > *,
+    .contact-split > *,
+    .demos-strip > *,
+    .section-header > *,
+    .facts-bar > *,
+    .flow-step > * {
+      min-width: 0;
+      max-width: 100%;
     }
 
     h1, h2, h3, h4, .font-heading {
       font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
-      line-height: 1.28;
+      line-height: 1.25;
       letter-spacing: -0.01em;
     }
 
@@ -144,7 +134,20 @@
       color: transparent;
     }
 
-    /* Buttons */
+    /* Top Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      z-index: 140;
+      background: var(--gradient);
+      transform-origin: right center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    /* Buttons (zero inverted gradient edge artifacts) */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -166,7 +169,7 @@
     .btn:hover {
       background: var(--surface-hover);
       border-color: var(--cyan);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .btn-primary {
@@ -184,13 +187,13 @@
       background-origin: border-box;
       background-clip: border-box;
       border: 0;
-      box-shadow: 0 10px 28px rgba(77, 166, 247, 0.34);
+      box-shadow: 0 12px 30px rgba(77, 166, 247, 0.34);
       transform: translateY(-2px);
     }
 
     .btn-ghost {
-      background: rgba(37, 20, 77, 0.55);
-      border-color: var(--line-strong);
+      background: rgba(37, 20, 77, 0.6);
+      border: 1px solid var(--line-strong);
       color: var(--ink);
     }
 
@@ -199,14 +202,14 @@
       background: var(--surface);
     }
 
-    /* Header */
+    /* Sticky Header */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 90;
       background: rgba(27, 13, 59, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
 
@@ -238,6 +241,7 @@
       display: flex;
       flex-direction: column;
       line-height: 1.2;
+      min-width: 0;
     }
 
     .brand-name {
@@ -252,6 +256,8 @@
       font-size: 11px;
       color: var(--ink-muted);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .nav-links {
@@ -295,7 +301,7 @@
       display: none;
       border-top: 1px solid var(--line);
       background: var(--bg-deep);
-      padding: 14px 22px 18px;
+      padding: 14px 20px 20px;
     }
 
     .mobile-nav.open {
@@ -319,10 +325,11 @@
       border-color: var(--line);
     }
 
-    /* Section Spacing */
+    /* Section Defaults */
     .section {
-      padding: 84px 0;
+      padding: 88px 0;
       border-bottom: 1px solid var(--line);
+      position: relative;
     }
 
     .section-header {
@@ -330,12 +337,12 @@
       grid-template-columns: auto 1fr;
       gap: 20px;
       align-items: start;
-      margin-bottom: 42px;
+      margin-bottom: 44px;
     }
 
     .section-num {
       font-family: "Cairo", sans-serif;
-      font-size: 36px;
+      font-size: 38px;
       font-weight: 900;
       line-height: 1;
       font-variant-numeric: tabular-nums;
@@ -357,9 +364,10 @@
 
     .section-title {
       margin: 0 0 10px;
-      font-size: clamp(26px, 3.4vw, 38px);
-      font-weight: 800;
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 900;
       color: var(--ink);
+      overflow-wrap: break-word;
     }
 
     .section-sub {
@@ -369,12 +377,14 @@
       max-width: 680px;
     }
 
-    /* Hero */
+    /* ============================================================
+       HERO — Editorial Headline + True CSS 3D Rotating Carousel Ring
+       ============================================================ */
     .hero {
-      padding: 72px 0 60px;
-      border-bottom: 1px solid var(--line);
       position: relative;
       overflow: hidden;
+      padding: 58px 0 44px;
+      border-bottom: 1px solid var(--line);
     }
 
     .hero > .container {
@@ -382,8 +392,7 @@
       z-index: 2;
     }
 
-    /* Subtle floating 3D geometric tiles inspired by the logo */
-    .hero-shapes {
+    .hero-glow {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -394,59 +403,47 @@
     .geo-tile {
       position: absolute;
       border: 1px solid rgba(52, 223, 200, 0.16);
-      background: linear-gradient(135deg, rgba(52, 223, 200, 0.08), rgba(157, 120, 255, 0.06));
+      background: linear-gradient(135deg, rgba(52, 223, 200, 0.09), rgba(157, 120, 255, 0.06));
       will-change: transform;
-      transform: translate3d(0, 0, 0);
     }
 
     .geo-tile--1 {
-      width: 190px;
-      height: 190px;
-      top: 8%;
-      left: 4%;
-      border-radius: 56px 12px 56px 12px;
-      opacity: 0.55;
+      width: 210px;
+      height: 210px;
+      top: 6%;
+      left: 3%;
+      border-radius: 62px 12px 62px 12px;
+      opacity: 0.48;
     }
 
     .geo-tile--2 {
-      width: 140px;
-      height: 140px;
-      bottom: 10%;
-      right: 3%;
-      border-radius: 12px 48px 12px 48px;
-      border-color: rgba(157, 120, 255, 0.22);
-      opacity: 0.5;
+      width: 150px;
+      height: 150px;
+      bottom: 8%;
+      right: 2%;
+      border-radius: 14px 52px 14px 52px;
+      border-color: rgba(157, 120, 255, 0.24);
+      opacity: 0.45;
     }
 
-    .geo-tile--3 {
-      width: 96px;
-      height: 96px;
-      top: 42%;
-      left: 44%;
-      border-radius: 28px 28px 6px 28px;
-      border-color: rgba(77, 166, 247, 0.2);
-      opacity: 0.4;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 44px;
-      align-items: center;
+    .hero-top {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
       background: var(--gradient-soft);
       border: 1px solid rgba(52, 223, 200, 0.35);
       color: var(--cyan);
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero-badge-dot {
@@ -458,66 +455,153 @@
     }
 
     .hero-title {
-      margin: 0 0 18px;
-      font-size: clamp(28px, 4.6vw, 52px);
+      margin: 0 0 14px;
+      font-size: clamp(36px, 6.2vw, 72px);
       font-weight: 900;
-      line-height: 1.2;
+      line-height: 1.12;
       overflow-wrap: break-word;
     }
 
     .hero-lead {
-      margin: 0 0 30px;
-      font-size: 17px;
+      margin: 0 auto 26px;
+      font-size: clamp(15px, 2vw, 18.5px);
       color: var(--ink-muted);
-      max-width: 580px;
-      overflow-wrap: break-word;
+      max-width: 650px;
     }
 
     .hero-actions {
       display: flex;
+      justify-content: center;
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    .hero-visual-card {
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 20px;
-      padding: 12px;
-      box-shadow: 0 24px 60px rgba(7, 2, 18, 0.55);
+    /* 3D Rotating Cylinder Stage */
+    .carousel-3d-wrap {
+      position: relative;
       width: 100%;
-      max-width: 100%;
+      max-width: 1120px;
+      margin: 26px auto 8px;
+      height: 360px;
+      perspective: 1250px;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
     }
 
-    .hero-visual-card img {
-      display: block;
+    .carousel-3d-wrap:active {
+      cursor: grabbing;
+    }
+
+    .carousel-3d-ring {
+      position: relative;
+      width: var(--ring-card-w);
+      height: var(--ring-card-h);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .ring-card {
+      position: absolute;
+      inset: 0;
+      width: var(--ring-card-w);
+      height: var(--ring-card-h);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--surface);
+      box-shadow: 0 22px 50px rgba(5, 2, 16, 0.62);
+      transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--ring-radius));
+      backface-visibility: visible;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      transition: border-color 0.22s ease;
+    }
+
+    .ring-card:hover {
+      border-color: var(--cyan);
+    }
+
+    .ring-card-media {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ring-card-media img {
       width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
+      height: 100%;
+      object-fit: contain;
       border-radius: 12px;
+      pointer-events: none;
     }
 
-    .hero-visual-caption {
+    .ring-card-media.is-cover {
+      padding: 0;
+    }
+
+    .ring-card-media.is-cover img {
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .ring-card-media.is-circle img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .ring-card-foot {
+      padding: 11px 14px;
+      background: rgba(17, 7, 38, 0.92);
+      border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px 12px;
-      padding: 12px 6px 4px;
-      font-size: 13px;
-      color: var(--ink-muted);
+      gap: 8px;
     }
 
-    .hero-visual-caption strong {
-      color: var(--ink);
+    .ring-card-foot strong {
       font-family: "Cairo", sans-serif;
+      font-size: 13.5px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ring-card-foot span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    .ring-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 4px 0 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     /* Fact Bar */
     .facts-bar {
-      margin-top: 48px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       background: var(--surface);
@@ -527,11 +611,12 @@
     }
 
     .fact-cell {
-      padding: 20px 22px;
+      padding: 18px 20px;
       border-left: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
+      text-align: center;
     }
 
     .fact-cell:last-child {
@@ -540,17 +625,71 @@
 
     .fact-val {
       font-family: "Cairo", sans-serif;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--ink);
     }
 
     .fact-label {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-muted);
     }
 
-    /* 01 Real Projects Grid */
+    /* ============================================================
+       INFINITE CLIENT & CAPABILITY RIBBON (Video 1 Style)
+       ============================================================ */
+    .marquee-band {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      direction: ltr;
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Cairo", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #E7DEF8;
+      white-space: nowrap;
+      direction: rtl;
+    }
+
+    .marquee-sep {
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      background: var(--gradient);
+      display: inline-block;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       01 — REAL PROJECTS GRID (2×2 + 3D Perspective Tilt)
+       ============================================================ */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -564,13 +703,12 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
     }
 
     .project-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(52, 223, 200, 0.45);
-      box-shadow: 0 18px 40px rgba(7, 2, 18, 0.45);
+      border-color: rgba(52, 223, 200, 0.48);
+      box-shadow: 0 22px 48px rgba(5, 2, 16, 0.52);
     }
 
     .project-stage {
@@ -592,8 +730,8 @@
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(19, 8, 44, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(17, 7, 38, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #FFFFFF;
       font-size: 11px;
       font-weight: 700;
@@ -607,21 +745,10 @@
       background: var(--cyan);
     }
 
-    .stage-shobak {
-      background: #781329;
-    }
-
-    .stage-waf {
-      background: #54212A;
-    }
-
-    .stage-skb {
-      background: #111111;
-    }
-
-    .stage-asalya {
-      background: #231108;
-    }
+    .stage-shobak { background: #781329; }
+    .stage-waf { background: #54212A; }
+    .stage-skb { background: #111111; }
+    .stage-asalya { background: #231108; }
 
     .client-logo-frame {
       width: 152px;
@@ -631,7 +758,7 @@
       justify-content: center;
       overflow: hidden;
       border-radius: 20px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
     }
 
     .client-logo-frame.is-circle {
@@ -642,10 +769,6 @@
     .client-logo-frame img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-    }
-
-    .client-logo-frame.is-cover img {
       object-fit: cover;
     }
 
@@ -699,7 +822,7 @@
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(19, 8, 44, 0.65);
+      background: rgba(17, 7, 38, 0.65);
       border: 1px solid var(--line);
       color: #E2D9F5;
     }
@@ -721,12 +844,13 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      min-width: 0;
     }
 
     /* Extra Concept Demos Strip */
     .extra-demos {
       margin-top: 34px;
-      background: rgba(19, 8, 44, 0.55);
+      background: rgba(17, 7, 38, 0.58);
       border: 1px dashed var(--line-strong);
       border-radius: var(--radius);
       padding: 22px 24px;
@@ -768,12 +892,13 @@
       border-radius: 12px;
       background: var(--surface);
       border: 1px solid var(--line);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
     }
 
     .demo-mini:hover {
       border-color: var(--blue);
       background: var(--surface-hover);
+      transform: translateY(-2px);
     }
 
     .demo-mini strong {
@@ -788,49 +913,283 @@
       color: var(--ink-muted);
     }
 
-    /* 02 Services */
-    .services-grid {
+    /* ============================================================
+       02 — INTERACTIVE HOVER-PREVIEW SERVICES LIST (Video 1 Style)
+       ============================================================ */
+    .services-layout {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 36px;
+      align-items: start;
     }
 
-    .service-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .services-list {
+      border-top: 1px solid var(--line-strong);
     }
 
-    .service-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: var(--gradient-soft);
-      border: 1px solid rgba(52, 223, 200, 0.3);
+    .service-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 14px 20px;
+      align-items: center;
+      padding: 26px 20px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+      background: transparent;
+      text-align: right;
+      width: 100%;
+      color: inherit;
+      font-family: inherit;
+      border-left: 0;
+      border-right: 0;
+      border-top: 0;
+    }
+
+    .service-row::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(157, 120, 255, 0.16), rgba(77, 166, 247, 0.12), rgba(52, 223, 200, 0.18));
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+
+    .service-row > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-row:hover::before,
+    .service-row.active::before {
+      transform: scaleX(1);
+    }
+
+    .service-row.active {
+      border-bottom-color: rgba(52, 223, 200, 0.45);
+    }
+
+    .service-idx {
+      font-family: "Cairo", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      transition: color 0.25s ease;
+    }
+
+    .service-row.active .service-idx,
+    .service-row:hover .service-idx {
       color: var(--cyan);
+    }
+
+    .service-name {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      font-size: clamp(19px, 2.4vw, 25px);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .service-desc-inline {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+    }
+
+    .service-row.active .service-desc-inline {
+      max-height: 110px;
+      opacity: 1;
+    }
+
+    .service-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 4px;
+      color: var(--ink-muted);
+      transition: transform 0.28s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      flex-shrink: 0;
     }
 
-    .service-card h3 {
-      margin: 0;
-      font-size: 20px;
+    .service-row.active .service-arrow,
+    .service-row:hover .service-arrow {
+      background: var(--gradient);
+      color: #120826;
+      border-color: transparent;
+      transform: rotate(-45deg);
+    }
+
+    /* Sticky 3D Service Preview Stage */
+    .service-preview-stage {
+      position: sticky;
+      top: 102px;
+      perspective: 1100px;
+    }
+
+    .service-preview-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 26px 56px rgba(5, 2, 16, 0.55);
+      transform: rotateY(-6deg) rotateX(3deg);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+
+    .service-preview-card:hover {
+      transform: rotateY(0deg) rotateX(0deg) translateY(-4px);
+      border-color: var(--cyan);
+    }
+
+    .sp-media {
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.35s ease;
+    }
+
+    .sp-media img {
+      max-height: 150px;
+      max-width: 82%;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.25s ease, transform 0.35s ease;
+    }
+
+    .sp-media.is-swapping img {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    .sp-body {
+      padding: 20px 22px 24px;
+    }
+
+    .sp-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .sp-title {
+      margin: 0 0 8px;
+      font-size: 19px;
       font-weight: 800;
     }
 
-    .service-card p {
+    .sp-text {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--ink-muted);
     }
 
-    /* 03 Pricing */
+    /* ============================================================
+       03 — SCROLL-DRAWN SVG PATH PROCESS (Video 3 Style)
+       ============================================================ */
+    .flow-wrap {
+      position: relative;
+      padding: 20px 0 32px;
+      overflow: hidden;
+    }
+
+    .flow-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.92;
+    }
+
+    .flow-steps {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+    }
+
+    .flow-step {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .flow-step-num {
+      font-family: "Cairo", sans-serif;
+      font-size: clamp(78px, 12vw, 136px);
+      font-weight: 900;
+      line-height: 0.95;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(184, 168, 217, 0.55));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      user-select: none;
+    }
+
+    .flow-step-card {
+      background: rgba(37, 20, 77, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: 0 18px 42px rgba(5, 2, 16, 0.42);
+    }
+
+    .flow-step-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .flow-step-card h3 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .flow-step-card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .flow-step.is-alt .flow-step-num {
+      order: 2;
+    }
+
+    .flow-step.is-alt .flow-step-card {
+      order: 1;
+    }
+
+    /* ============================================================
+       04 — PRICING (Cards / Table Toggle)
+       ============================================================ */
     .pricing-toggle {
       display: inline-flex;
       padding: 4px;
@@ -892,6 +1251,7 @@
       font-weight: 800;
       padding: 3px 12px;
       border-radius: 999px;
+      z-index: 4;
     }
 
     .price-card h3 {
@@ -1006,75 +1366,40 @@
       display: none !important;
     }
 
-    /* 04 Process */
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .process-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-    }
-
-    .process-num {
-      font-family: "Cairo", sans-serif;
-      font-size: 30px;
-      font-weight: 900;
-      line-height: 1;
-      margin-bottom: 14px;
-      display: inline-block;
-      background: var(--gradient);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .process-card h3 {
-      margin: 0 0 8px;
-      font-size: 19px;
-      font-weight: 800;
-    }
-
-    .process-card p {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--ink-muted);
-    }
-
-    /* 05 Contact */
-    .contact-card {
-      background: linear-gradient(135deg, rgba(52, 223, 200, 0.1) 0%, var(--surface) 48%, rgba(157, 120, 255, 0.14) 100%);
+    /* ============================================================
+       05 — CONTACT + 3D HANGING LANYARD ID BADGE (Video 2 Style)
+       ============================================================ */
+    .contact-split {
+      background: linear-gradient(135deg, rgba(52, 223, 200, 0.08) 0%, var(--surface) 48%, rgba(157, 120, 255, 0.14) 100%);
       border: 1px solid var(--line-strong);
-      border-radius: 22px;
-      padding: 40px;
+      border-radius: 24px;
+      padding: 44px 40px;
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 36px;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 40px;
       align-items: center;
       width: 100%;
       max-width: 100%;
       overflow: hidden;
     }
 
-    .contact-card h2 {
+    .contact-cta-title {
       margin: 0 0 12px;
-      font-size: clamp(24px, 3.2vw, 36px);
+      font-size: clamp(26px, 3.6vw, 42px);
       font-weight: 900;
+      line-height: 1.18;
       overflow-wrap: break-word;
     }
 
-    .contact-card p {
-      margin: 0 0 26px;
-      color: var(--ink-muted);
+    .contact-cta-desc {
+      margin: 0 0 24px;
       font-size: 16px;
+      color: var(--ink-muted);
       overflow-wrap: break-word;
     }
 
     .contact-channels {
+      margin-top: 26px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1088,9 +1413,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 16px;
+      padding: 14px 16px;
       border-radius: 14px;
-      background: rgba(19, 8, 44, 0.72);
+      background: rgba(17, 7, 38, 0.72);
       border: 1px solid var(--line);
       transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
       min-width: 0;
@@ -1101,7 +1426,7 @@
     .channel-item:hover {
       border-color: var(--cyan);
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(7, 2, 18, 0.35);
+      box-shadow: 0 10px 24px rgba(5, 2, 16, 0.36);
     }
 
     .channel-left {
@@ -1137,7 +1462,7 @@
     }
 
     .channel-val {
-      font-size: clamp(12.5px, 3.5vw, 15px);
+      font-size: clamp(12.5px, 3.4vw, 15px);
       font-weight: 700;
       color: var(--ink);
       direction: ltr;
@@ -1147,6 +1472,129 @@
       max-width: 100%;
       overflow-wrap: anywhere;
       word-break: break-word;
+    }
+
+    /* Interactive 3D Hanging Lanyard Studio Badge */
+    .lanyard-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      perspective: 1100px;
+      padding: 0 10px 12px;
+    }
+
+    .lanyard-pendulum {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: lanyardSwing 5.5s ease-in-out infinite;
+      will-change: transform;
+      cursor: grab;
+    }
+
+    .lanyard-pendulum:hover {
+      animation-play-state: paused;
+    }
+
+    .lanyard-strap {
+      width: 18px;
+      height: 58px;
+      background: linear-gradient(90deg, #13082C 0%, #2C1859 45%, #13082C 100%);
+      border-left: 1px solid rgba(52, 223, 200, 0.35);
+      border-right: 1px solid rgba(157, 120, 255, 0.35);
+      border-radius: 0 0 4px 4px;
+    }
+
+    .lanyard-clip {
+      width: 34px;
+      height: 16px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #34DFC8 0%, #4DA6F7 55%, #9D78FF 100%);
+      margin-top: -3px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      position: relative;
+      z-index: 2;
+    }
+
+    .lanyard-badge {
+      width: 248px;
+      max-width: 100%;
+      margin-top: -6px;
+      border-radius: 20px;
+      padding: 26px 20px 22px;
+      background: linear-gradient(160deg, #2D1860 0%, #170B33 62%, #0F0624 100%);
+      border: 1px solid rgba(52, 223, 200, 0.42);
+      box-shadow: 0 28px 60px rgba(4, 1, 14, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lanyard-slot {
+      width: 44px;
+      height: 7px;
+      border-radius: 999px;
+      background: #0D0620;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin: 0 auto 20px;
+    }
+
+    .lanyard-badge img {
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+      margin: 0 auto 16px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 12px 26px rgba(52, 223, 200, 0.2);
+    }
+
+    .lanyard-name {
+      font-family: "Cairo", sans-serif;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink);
+      margin: 0 0 2px;
+    }
+
+    .lanyard-en {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin: 0 0 18px;
+      direction: ltr;
+    }
+
+    .lanyard-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(52, 223, 200, 0.12);
+      border: 1px solid rgba(52, 223, 200, 0.38);
+      color: var(--cyan);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .lanyard-meta {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      direction: ltr;
+    }
+
+    @keyframes lanyardSwing {
+      0%, 100% { transform: rotate(-2.8deg); }
+      50% { transform: rotate(2.8deg); }
     }
 
     /* Footer */
@@ -1214,7 +1662,7 @@
       opacity: 1;
     }
 
-    /* 3D Scroll-Reveal Choreography (progressive enhancement) */
+    /* 3D Scroll-Reveal Choreography */
     html.js-ready .reveal-3d {
       opacity: 0;
       transform: perspective(1000px) translateY(28px) rotateX(6deg);
@@ -1228,16 +1676,51 @@
       transform: perspective(1000px) translateY(0) rotateX(0deg);
     }
 
-    /* Responsive */
+    /* Responsive Breakpoints */
     @media (max-width: 980px) {
-      .hero-grid,
+      :root {
+        --ring-radius: 190px;
+        --ring-card-w: 168px;
+        --ring-card-h: 204px;
+      }
+
+      .carousel-3d-wrap {
+        height: 290px;
+      }
+
       .projects-grid,
-      .services-grid,
+      .services-layout,
       .pricing-grid,
-      .process-grid,
-      .contact-card,
+      .contact-split,
       .demos-strip {
         grid-template-columns: 1fr;
+      }
+
+      .service-preview-stage {
+        position: static;
+      }
+
+      .service-preview-card {
+        transform: none;
+      }
+
+      .flow-svg {
+        opacity: 0.32;
+      }
+
+      .flow-step {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .flow-step.is-alt .flow-step-num,
+      .flow-step.is-alt .flow-step-card {
+        order: unset;
+      }
+
+      .flow-step-num {
+        text-align: right;
+        font-size: 64px;
       }
 
       .facts-bar {
@@ -1265,23 +1748,54 @@
         padding: 64px 0;
       }
 
-      .hero {
-        padding: 46px 0 48px;
+      .contact-split {
+        padding: 28px 20px;
+        gap: 28px;
       }
 
-      .contact-card {
-        padding: 28px 20px;
-        gap: 24px;
+      .lanyard-strap {
+        height: 36px;
       }
     }
 
     @media (max-width: 560px) {
+      :root {
+        --ring-radius: 132px;
+        --ring-card-w: 128px;
+        --ring-card-h: 164px;
+      }
+
+      .carousel-3d-wrap {
+        height: 238px;
+      }
+
+      .ring-card-media.is-circle img {
+        width: 82px;
+        height: 82px;
+      }
+
+      .ring-card-foot {
+        padding: 7px 9px;
+      }
+
+      .ring-card-foot strong {
+        font-size: 11px;
+      }
+
+      .ring-card-foot span {
+        display: none;
+      }
+
       .container {
         padding: 0 16px;
       }
 
       .header-cta {
         display: none;
+      }
+
+      .hero {
+        padding: 40px 0 36px;
       }
 
       .facts-bar {
@@ -1311,7 +1825,13 @@
         text-align: center;
       }
 
-      .contact-card {
+      .service-row {
+        grid-template-columns: 40px 1fr 34px;
+        padding: 20px 12px;
+        gap: 10px 12px;
+      }
+
+      .contact-split {
         padding: 24px 16px;
       }
 
@@ -1349,6 +1869,11 @@
         display: none;
       }
 
+      .marquee-track,
+      .lanyard-pendulum {
+        animation: none !important;
+      }
+
       html.js-ready .reveal-3d {
         opacity: 1 !important;
         transform: none !important;
@@ -1356,7 +1881,8 @@
       }
 
       .tilt-3d,
-      .tilt-3d::after {
+      .tilt-3d::after,
+      .lanyard-badge {
         transform: none !important;
         transition: none !important;
       }
@@ -1369,6 +1895,7 @@
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
@@ -1382,8 +1909,8 @@
       <nav class="nav-links" aria-label="التنقل الرئيسي">
         <a href="#work">أعمالنا</a>
         <a href="#services">خدماتنا</a>
-        <a href="#pricing">الباقات</a>
         <a href="#process">آلية العمل</a>
+        <a href="#pricing">الباقات</a>
         <a href="#contact">تواصل معنا</a>
       </nav>
 
@@ -1407,78 +1934,163 @@
     <nav class="mobile-nav" id="mobile-nav" aria-label="قائمة الجوال">
       <a href="#work">أعمالنا الحقيقية</a>
       <a href="#services">خدماتنا</a>
-      <a href="#pricing">الباقات والأسعار</a>
       <a href="#process">آلية العمل</a>
+      <a href="#pricing">الباقات والأسعار</a>
       <a href="#contact">تواصل معنا</a>
       <a href="https://wa.me/966501370228?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D9%85%D9%86%D9%8A%D9%88%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D8%B9%D8%A8%D8%B1%20%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:6px;">بدء محادثة واتساب</a>
     </nav>
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- Hero + True 3D Rotating Cylinder Carousel -->
     <section class="hero">
-      <div class="hero-shapes" aria-hidden="true">
+      <div class="hero-glow" aria-hidden="true">
         <div class="geo-tile geo-tile--1" data-parallax="-0.14"></div>
         <div class="geo-tile geo-tile--2" data-parallax="0.11"></div>
-        <div class="geo-tile geo-tile--3" data-parallax="-0.08"></div>
       </div>
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <div class="hero-badge">
-              <span class="hero-badge-dot" aria-hidden="true"></span>
-              <span>متخصصون في المطاعم، الكافيهات، والمتاجر</span>
-            </div>
-            <h1 class="hero-title">
-              نصمّم <span class="gradient-text">منيو إلكتروني</span> ومواقع وصفحات هبوط تحوّل زوارك إلى طلبات
-            </h1>
-            <p class="hero-lead">
-              تجارب عربية سريعة ومتجاوبة مع الجوال (RTL) وتطبيقات ويب قابلة للتثبيت (PWA) مرتبطة مباشرة بسلة الطلبات عبر واتساب — جاهزة للمعاينة والنشر بدون تعقيد أو اشتراكات شهرية إجبارية.
-            </p>
-            <div class="hero-actions">
-              <a href="#work" class="btn btn-primary">
-                <span>استعرض أعمالنا الحقيقية</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M19 12H5M12 19l-7-7 7-7"/>
-                </svg>
-              </a>
-              <a href="https://wa.me/966501370228?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D9%85%D9%86%D9%8A%D9%88%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D8%B9%D8%A8%D8%B1%20%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                <span>تواصل واتساب الآن</span>
-              </a>
-            </div>
-          </div>
 
-          <div class="hero-visual-card tilt-3d">
-            <img src="assets/banner.jpg" alt="بانر العلامة الرقمية — تصميم مواقع وصفحات هبوط ومنيو إلكتروني" width="1280" height="720">
-            <div class="hero-visual-caption">
-              <strong>العلامة الرقمية</strong>
-              <span>مواقع • صفحات هبوط • منيو تفاعلي PWA</span>
-            </div>
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span>استوديو رقمي للمطاعم والكافيهات والمتاجر</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="gradient-text">العلامة الرقمية</span>
+          </h1>
+          <p class="hero-lead">
+            نصمّم مواقع وصفحات هبوط وتطبيقات منيو إلكتروني تفاعلية (PWA) بحركة ثلاثية الأبعاد وتجربة جوال سريعة تحوّل زوارك إلى طلبات مباشرة عبر واتساب.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">
+              <span>استعرض أعمالنا</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+              </svg>
+            </a>
+            <a href="https://wa.me/966501370228?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D9%85%D9%86%D9%8A%D9%88%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D8%B9%D8%A8%D8%B1%20%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span>تواصل واتساب</span>
+            </a>
           </div>
         </div>
 
-        <div class="facts-bar" aria-label="ملخص الخدمة">
+        <!-- True 3D Cylinder Ring -->
+        <div class="carousel-3d-wrap" id="carousel-stage" aria-label="عرض ثلاثي الأبعاد للأعمال">
+          <div class="carousel-3d-ring" id="carousel-ring">
+            <a href="https://som3-123.github.io/shobak7/" target="_blank" rel="noopener noreferrer" class="ring-card" style="--i:0" draggable="false">
+              <div class="ring-card-media is-cover stage-shobak">
+                <img src="assets/clients/shobak7.jpg" alt="مطعم شباك 7" draggable="false">
+              </div>
+              <div class="ring-card-foot">
+                <strong>مطعم شباك 7</strong>
+                <span>PWA</span>
+              </div>
+            </a>
+
+            <a href="https://som3-123.github.io/WAF-CAFE/" target="_blank" rel="noopener noreferrer" class="ring-card" style="--i:1" draggable="false">
+              <div class="ring-card-media is-cover stage-waf">
+                <img src="assets/clients/waf.png" alt="واف كافيه" draggable="false">
+              </div>
+              <div class="ring-card-foot">
+                <strong>واف كافيه</strong>
+                <span>QR + ولاء</span>
+              </div>
+            </a>
+
+            <a href="#work" class="ring-card" style="--i:2" draggable="false">
+              <div class="ring-card-media is-cover" style="background:#1B0D3B;">
+                <img src="assets/banner.jpg" alt="العلامة الرقمية" draggable="false">
+              </div>
+              <div class="ring-card-foot">
+                <strong>العلامة الرقمية</strong>
+                <span>هوية</span>
+              </div>
+            </a>
+
+            <a href="https://som3-123.github.io/skb-cafe/" target="_blank" rel="noopener noreferrer" class="ring-card" style="--i:3" draggable="false">
+              <div class="ring-card-media is-circle stage-skb">
+                <img src="assets/clients/skb.jpg" alt="سَكَب كافيه" draggable="false">
+              </div>
+              <div class="ring-card-foot">
+                <strong>سَكَب كافيه</strong>
+                <span>منيو</span>
+              </div>
+            </a>
+
+            <a href="https://som3-123.github.io/ASALYA/" target="_blank" rel="noopener noreferrer" class="ring-card" style="--i:4" draggable="false">
+              <div class="ring-card-media is-circle stage-asalya">
+                <img src="assets/clients/asalya.jpg" alt="عسلية" draggable="false">
+              </div>
+              <div class="ring-card-foot">
+                <strong>عسلية</strong>
+                <span>طلب مباشر</span>
+              </div>
+            </a>
+
+            <a href="#services" class="ring-card" style="--i:5" draggable="false">
+              <div class="ring-card-media" style="background:linear-gradient(145deg,#261452,#14082E);">
+                <img src="assets/logo-icon.jpg" alt="تطبيقات PWA" draggable="false">
+              </div>
+              <div class="ring-card-foot">
+                <strong>تطبيقات PWA</strong>
+                <span>سريعة</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <p class="ring-hint">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+          <span>اسحب الحلقة يميناً أو يساراً للتدوير أو اضغط على أي مشروع لفتحه</span>
+        </p>
+
+        <div class="facts-bar reveal-3d" aria-label="ملخص الخدمة">
           <div class="fact-cell">
-            <span class="fact-val">4 مشاريع حقيقية منشورة</span>
-            <span class="fact-label">روابط مباشرة قابلة للتجربة الآن</span>
+            <span class="fact-val">4 مشاريع منشورة</span>
+            <span class="fact-label">روابط حقيقية تعمل الآن</span>
           </div>
           <div class="fact-cell">
-            <span class="fact-val">توافق كامل مع الجوال</span>
-            <span class="fact-label">واجهات عربية RTL سريعة وخفيفة</span>
+            <span class="fact-val">توافق كامل RTL</span>
+            <span class="fact-label">تصميم مريح على الجوال والكمبيوتر</span>
           </div>
           <div class="fact-cell">
-            <span class="fact-val">طلب مباشر عبر واتساب</span>
+            <span class="fact-val">طلب مباشر واتساب</span>
             <span class="fact-label">سلة ذكية وترتيب فوري للطلبات</span>
           </div>
           <div class="fact-cell">
-            <span class="fact-val">تسليم خلال 2 إلى 5 أيام</span>
-            <span class="fact-label">حسب حجم الصفحة والمميزات المطلوبة</span>
+            <span class="fact-val">2 إلى 5 أيام</span>
+            <span class="fact-label">متوسط مدة التصميم والتسليم</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 01 Real Projects -->
+    <!-- Infinite Brand & Capability Ribbon -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">مطعم شباك 7 • SHOBAK 7 <span class="marquee-sep"></span></span>
+        <span class="marquee-item">واف كافيه • WAF CAFÉ <span class="marquee-sep"></span></span>
+        <span class="marquee-item">سَكَب كافيه • SKB Cafe <span class="marquee-sep"></span></span>
+        <span class="marquee-item">عسلية • ASALYA <span class="marquee-sep"></span></span>
+        <span class="marquee-item">تطبيقات منيو PWA <span class="marquee-sep"></span></span>
+        <span class="marquee-item">طلب مباشر عبر واتساب <span class="marquee-sep"></span></span>
+        <span class="marquee-item">أنظمة ولاء QR <span class="marquee-sep"></span></span>
+        <span class="marquee-item">تصميم عربي RTL <span class="marquee-sep"></span></span>
+        <!-- Duplicate for seamless loop -->
+        <span class="marquee-item">مطعم شباك 7 • SHOBAK 7 <span class="marquee-sep"></span></span>
+        <span class="marquee-item">واف كافيه • WAF CAFÉ <span class="marquee-sep"></span></span>
+        <span class="marquee-item">سَكَب كافيه • SKB Cafe <span class="marquee-sep"></span></span>
+        <span class="marquee-item">عسلية • ASALYA <span class="marquee-sep"></span></span>
+        <span class="marquee-item">تطبيقات منيو PWA <span class="marquee-sep"></span></span>
+        <span class="marquee-item">طلب مباشر عبر واتساب <span class="marquee-sep"></span></span>
+        <span class="marquee-item">أنظمة ولاء QR <span class="marquee-sep"></span></span>
+        <span class="marquee-item">تصميم عربي RTL <span class="marquee-sep"></span></span>
+      </div>
+    </div>
+
+    <!-- 01 Real Published Projects -->
     <section id="work" class="section">
       <div class="container">
         <div class="section-header reveal-3d">
@@ -1486,18 +2098,15 @@
           <div>
             <span class="section-eyebrow">معرض الأعمال المنشورة</span>
             <h2 class="section-title">أعمالنا الحقيقية للمطاعم والكافيهات</h2>
-            <p class="section-sub">
-              أربعة مشاريع فعلية منشورة على الإنترنت وتعمل مباشرة الآن — اضغط على أي مشروع لتجربته بنفسك على جوالك أو جهازك.
-            </p>
+            <p class="section-sub">أربعة مشاريع فعلية منشورة على الإنترنت وتعمل مباشرة الآن — اضغط على أي مشروع لتجربته بنفسك على جوالك أو جهازك.</p>
           </div>
         </div>
 
         <div class="projects-grid">
-          <!-- Project 1: Shobak 7 -->
           <article class="project-card tilt-3d reveal-3d" style="--reveal-delay:0ms">
             <div class="project-stage stage-shobak">
               <span class="project-stage-tag"><span class="live-dot" aria-hidden="true"></span><span>مشروع منشور</span></span>
-              <div class="client-logo-frame is-cover">
+              <div class="client-logo-frame">
                 <img src="assets/clients/shobak7.jpg" alt="شعار مطعم شباك 7" loading="lazy">
               </div>
             </div>
@@ -1506,9 +2115,7 @@
                 <h3 class="project-title">مطعم شباك 7</h3>
                 <span class="project-latin">SHOBAK 7</span>
               </div>
-              <p class="project-desc">
-                منيو إلكتروني تفاعلي (PWA) يضم 39 صنفاً مع سلة طلبات مباشرة عبر واتساب، خيار الترقية إلى وجبة، وتحكم تلقائي في إتاحة أصناف الفطور حسب الوقت.
-              </p>
+              <p class="project-desc">منيو إلكتروني تفاعلي (PWA) يضم 39 صنفاً مع سلة طلبات مباشرة عبر واتساب، خيار الترقية إلى وجبة، وتحكم تلقائي في إتاحة أصناف الفطور حسب الوقت.</p>
               <div class="tag-list">
                 <span class="tag">تطبيق PWA</span>
                 <span class="tag">39 صنفاً</span>
@@ -1529,11 +2136,10 @@
             </div>
           </article>
 
-          <!-- Project 2: WAF CAFE -->
           <article class="project-card tilt-3d reveal-3d" style="--reveal-delay:90ms">
             <div class="project-stage stage-waf">
               <span class="project-stage-tag"><span class="live-dot" aria-hidden="true"></span><span>مشروع منشور</span></span>
-              <div class="client-logo-frame is-cover">
+              <div class="client-logo-frame">
                 <img src="assets/clients/waf.png" alt="شعار واف كافيه" loading="lazy">
               </div>
             </div>
@@ -1542,9 +2148,7 @@
                 <h3 class="project-title">واف كافيه</h3>
                 <span class="project-latin">WAF CAFÉ</span>
               </div>
-              <p class="project-desc">
-                تطبيق منيو متكامل (PWA) يجمع بين الطلب السريع ونظام ولاء ذكي للأكواب عبر كود QR، مع تجهيز بطاقة Apple وGoogle Wallet ومزامنة فورية للبيانات عبر Supabase.
-              </p>
+              <p class="project-desc">تطبيق منيو متكامل (PWA) يجمع بين الطلب السريع ونظام ولاء ذكي للأكواب عبر كود QR، مع تجهيز بطاقة Apple وGoogle Wallet ومزامنة فورية للبيانات عبر Supabase.</p>
               <div class="tag-list">
                 <span class="tag">تطبيق PWA</span>
                 <span class="tag">نظام ولاء QR</span>
@@ -1565,11 +2169,10 @@
             </div>
           </article>
 
-          <!-- Project 3: SKB Cafe -->
           <article class="project-card tilt-3d reveal-3d" style="--reveal-delay:140ms">
             <div class="project-stage stage-skb">
               <span class="project-stage-tag"><span class="live-dot" aria-hidden="true"></span><span>مشروع منشور</span></span>
-              <div class="client-logo-frame is-circle is-cover">
+              <div class="client-logo-frame is-circle">
                 <img src="assets/clients/skb.jpg" alt="شعار سَكَب كافيه" loading="lazy">
               </div>
             </div>
@@ -1578,9 +2181,7 @@
                 <h3 class="project-title">سَكَب كافيه</h3>
                 <span class="project-latin">SKB Cafe</span>
               </div>
-              <p class="project-desc">
-                منيو إلكتروني مخصص للقهوة المختصة وبوكسات الضيافة، يتميز بالتبديل التلقائي بين الوضع الليلي والنهاري وتخصيص الطلبات مع إرسال سريع للاستلام عبر واتساب.
-              </p>
+              <p class="project-desc">منيو إلكتروني مخصص للقهوة المختصة وبوكسات الضيافة، يتميز بالتبديل التلقائي بين الوضع الليلي والنهاري وتخصيص الطلبات مع إرسال سريع للاستلام عبر واتساب.</p>
               <div class="tag-list">
                 <span class="tag">قهوة مختصة</span>
                 <span class="tag">بوكسات ضيافة</span>
@@ -1601,11 +2202,10 @@
             </div>
           </article>
 
-          <!-- Project 4: ASALYA -->
-          <article class="project-card tilt-3d reveal-3d" style="--reveal-delay:210ms">
+          <article class="project-card tilt-3d reveal-3d" style="--reveal-delay:200ms">
             <div class="project-stage stage-asalya">
               <span class="project-stage-tag"><span class="live-dot" aria-hidden="true"></span><span>مشروع منشور</span></span>
-              <div class="client-logo-frame is-circle is-cover">
+              <div class="client-logo-frame is-circle">
                 <img src="assets/clients/asalya.jpg" alt="شعار عسلية" loading="lazy">
               </div>
             </div>
@@ -1614,9 +2214,7 @@
                 <h3 class="project-title">عسلية</h3>
                 <span class="project-latin">ASALYA</span>
               </div>
-              <p class="project-desc">
-                صفحة طلب مباشر عبر واتساب مصممة بهوية تراثية دافئة لبسبوسة الفخار والمرسى والقهوة السعودية، مع عرض واضح للمنتجات وتجربة تصفح مريحة على الجوال.
-              </p>
+              <p class="project-desc">صفحة طلب مباشر عبر واتساب مصممة بهوية تراثية دافئة لبسبوسة الفخار والمرسى والقهوة السعودية، مع عرض واضح للمنتجات وتجربة تصفح مريحة على الجوال.</p>
               <div class="tag-list">
                 <span class="tag">هوية تراثية دافئة</span>
                 <span class="tag">حلويات وقهوة</span>
@@ -1637,8 +2235,7 @@
           </article>
         </div>
 
-        <!-- Extra Concept Demos Strip -->
-        <div class="extra-demos">
+        <div class="extra-demos reveal-3d">
           <div class="extra-demos-head">
             <h3>نماذج عرض إضافية لقطاعات أخرى</h3>
             <span>نماذج توضيحية تفاعلية (Concept Demos) لاستعراض أساليب تصميم متنوعة</span>
@@ -1676,60 +2273,168 @@
       </div>
     </section>
 
-    <!-- 02 Services -->
+    <!-- 02 Interactive Hover-Preview Services List -->
     <section id="services" class="section">
       <div class="container">
         <div class="section-header reveal-3d">
           <span class="section-num">02</span>
           <div>
-            <span class="section-eyebrow">ماذا نقدم</span>
-            <h2 class="section-title">خدمات رقمية مصممة لزيادة الطلبات</h2>
-            <p class="section-sub">نركز على ثلاثة مسارات عملية تحتاجها المشاريع السعودية يومياً بدون تعقيد تقني على صاحب المشروع.</p>
+            <span class="section-eyebrow">خدماتنا التفاعلية</span>
+            <h2 class="section-title">كل ما يحتاجه مشروعك الرقمي في مكان واحد</h2>
+            <p class="section-sub">مرّر المؤشر أو اضغط على أي خدمة لمعاينة مثال حقيقي لها مباشرة.</p>
           </div>
         </div>
 
-        <div class="services-grid">
-          <div class="service-card tilt-3d reveal-3d" style="--reveal-delay:0ms">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-                <line x1="12" y1="18" x2="12.01" y2="18"/>
-              </svg>
-            </div>
-            <h3>المنيو الإلكتروني التفاعلي (PWA)</h3>
-            <p>تصميم منيو احترافي للمطاعم والكافيهات يعمل كتطبيق قابل للتثبيت على الجوال مع سلة طلبات، تخصيص إضافات، ورسالة طلب مرتبة تصل مباشرة على واتساب.</p>
+        <div class="services-layout">
+          <div class="services-list reveal-3d" id="services-list">
+            <button type="button" class="service-row active"
+              data-img="assets/clients/shobak7.jpg"
+              data-bg="#781329"
+              data-tag="الأكثر طلباً للمطاعم والكافيهات"
+              data-title="المنيو الإلكتروني التفاعلي (PWA)"
+              data-desc="تطبيق ويب سريع قابل للتثبيت على آيفون وأندرويد مع أقسام، بحث، سلة طلبات، تخصيص إضافات، ورسالة مرتبة تصل مباشرة إلى واتساب.">
+              <span class="service-idx">01</span>
+              <span>
+                <span class="service-name">المنيو الإلكتروني التفاعلي (PWA)</span>
+                <span class="service-desc-inline">سلة طلبات ذكية وتخصيص إضافات وإرسال مرتب مباشرة عبر واتساب مع قابلية التثبيت كتطبيق على الجوال.</span>
+              </span>
+              <span class="service-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </span>
+            </button>
+
+            <button type="button" class="service-row"
+              data-img="assets/clients/asalya.jpg"
+              data-bg="#231108"
+              data-tag="للحملات الإعلانية ومتاجر سلة وزد"
+              data-title="صفحات الهبوط عالية التحويل"
+              data-desc="صفحات مركّزة وسريعة مخصصة لمنتج أو عرض واحد تُوجّه زوار تيك توك وسناب وإنستغرام مباشرة نحو زر الطلب أو الشراء.">
+              <span class="service-idx">02</span>
+              <span>
+                <span class="service-name">صفحات الهبوط للمتاجر والإعلانات</span>
+                <span class="service-desc-inline">عرض مقنع وسريع لمنتجك الأساسي يقلّل التشتيت ويرفع فرص تحول الزائر إلى طلب فعلي.</span>
+              </span>
+              <span class="service-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </span>
+            </button>
+
+            <button type="button" class="service-row"
+              data-img="assets/banner.jpg"
+              data-bg="#1B0D3B"
+              data-tag="للشركات والعيادات والمكاتب"
+              data-title="المواقع التعريفية الاحترافية"
+              data-desc="مواقع عربية نظيفة من 3 إلى 5 صفحات تعكس هوية مشروعك وتنظم الخدمات وأوقات الدوام ونماذج الحجز والاستفسار.">
+              <span class="service-idx">03</span>
+              <span>
+                <span class="service-name">المواقع التعريفية للشركات والعيادات</span>
+                <span class="service-desc-inline">حضور رسمي موثوق يشمل الخدمات، الخريطة، ساعات العمل، ونماذج حجز واستفسار متجاوبة.</span>
+              </span>
+              <span class="service-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </span>
+            </button>
+
+            <button type="button" class="service-row"
+              data-img="assets/clients/waf.png"
+              data-bg="#54212A"
+              data-tag="احتفاظ بالعملاء وتكرار الشراء"
+              data-title="أنظمة الولاء والـ QR وربط واتساب"
+              data-desc="بطاقات ولاء رقمية للأكواب والنقاط برمز QR، مع تجهيز Apple وGoogle Wallet ومزامنة سحابية فورية مثل مشروع واف كافيه.">
+              <span class="service-idx">04</span>
+              <span>
+                <span class="service-name">أنظمة الولاء والـ QR وربط واتساب</span>
+                <span class="service-desc-inline">حلول ولاء حديثة تجعل عميلك يرجع لك باستمرار دون الحاجة لتطبيقات معقدة أو كروت ورقية تضيع.</span>
+              </span>
+              <span class="service-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </span>
+            </button>
           </div>
 
-          <div class="service-card tilt-3d reveal-3d" style="--reveal-delay:100ms">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
-              </svg>
+          <aside class="service-preview-stage reveal-3d" style="--reveal-delay:120ms" aria-live="polite">
+            <div class="service-preview-card" id="sp-card">
+              <div class="sp-media" id="sp-media" style="background:#781329;">
+                <img id="sp-img" src="assets/clients/shobak7.jpg" alt="معاينة الخدمة">
+              </div>
+              <div class="sp-body">
+                <span class="sp-tag" id="sp-tag">الأكثر طلباً للمطاعم والكافيهات</span>
+                <h3 class="sp-title" id="sp-title">المنيو الإلكتروني التفاعلي (PWA)</h3>
+                <p class="sp-text" id="sp-text">تطبيق ويب سريع قابل للتثبيت على آيفون وأندرويد مع أقسام، بحث، سلة طلبات، تخصيص إضافات، ورسالة مرتبة تصل مباشرة إلى واتساب.</p>
+              </div>
             </div>
-            <h3>صفحات الهبوط للمتاجر والإعلانات</h3>
-            <p>صفحات مركّزة وسريعة لمنتجات متاجر سلة وزد وحملات سناب وتيك توك، تعرض قيمة المنتج بوضوح وتوجّه الزائر مباشرة نحو زر الطلب أو الشراء.</p>
-          </div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-          <div class="service-card tilt-3d reveal-3d" style="--reveal-delay:200ms">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                <line x1="8" y1="21" x2="16" y2="21"/>
-                <line x1="12" y1="17" x2="12" y2="21"/>
-              </svg>
+    <!-- 03 Process with Scroll-Drawn Glowing SVG Path -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-header reveal-3d">
+          <span class="section-num">03</span>
+          <div>
+            <span class="section-eyebrow">آلية العمل</span>
+            <h2 class="section-title">رحلة مشروعك في ثلاث خطوات واضحة</h2>
+            <p class="section-sub">مرّر للأسفل وشاهد مسار التنفيذ يُرسم تلقائياً من الفكرة حتى الإطلاق.</p>
+          </div>
+        </div>
+
+        <div class="flow-wrap" id="flow-wrap">
+          <svg class="flow-svg" viewBox="0 0 1000 760" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#34DFC8"/>
+                <stop offset="50%" stop-color="#4DA6F7"/>
+                <stop offset="100%" stop-color="#9D78FF"/>
+              </linearGradient>
+            </defs>
+            <!-- Faint guide track -->
+            <path d="M 780 30 C 780 200, 220 190, 220 380 C 220 570, 780 550, 780 730"
+              fill="none" stroke="rgba(184, 168, 217, 0.14)" stroke-width="4" stroke-linecap="round"/>
+            <!-- Scroll-drawn glowing path -->
+            <path id="scroll-path"
+              d="M 780 30 C 780 200, 220 190, 220 380 C 220 570, 780 550, 780 730"
+              fill="none" stroke="url(#pathGrad)" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+
+          <div class="flow-steps">
+            <div class="flow-step reveal-3d">
+              <div class="flow-step-num">01</div>
+              <div class="flow-step-card">
+                <span class="flow-step-tag">المرحلة الأولى</span>
+                <h3>جمع البيانات والهوية</h3>
+                <p>ترسل لنا الشعار والألوان (إن وُجدت)، قائمة الأصناف أو الخدمات والأسعار، ورقم الواتساب المخصص لاستقبال طلبات العملاء.</p>
+              </div>
             </div>
-            <h3>المواقع التعريفية للشركات والعيادات</h3>
-            <p>مواقع عربية نظيفة ومتكاملة (3 إلى 5 صفحات) تعرّف بخدماتك وموقعك وساعات العمل وتستقبل الحجوزات والاستفسارات بشكل موثوق ومنظم.</p>
+
+            <div class="flow-step is-alt reveal-3d">
+              <div class="flow-step-num">02</div>
+              <div class="flow-step-card">
+                <span class="flow-step-tag">المرحلة الثانية</span>
+                <h3>التصميم والمعاينة المباشرة</h3>
+                <p>نبني الصفحة أو المنيو ونرسل لك رابط معاينة مباشر تختبره بنفسك على جوالك وتضيف أي ملاحظات تعديل بكل شفافية قبل الاعتماد.</p>
+              </div>
+            </div>
+
+            <div class="flow-step reveal-3d">
+              <div class="flow-step-num">03</div>
+              <div class="flow-step-card">
+                <span class="flow-step-tag">المرحلة الثالثة</span>
+                <h3>الاعتماد والرفع المجاني</h3>
+                <p>نطبق تعديلاتك النهائية، نرفع الموقع على استضافة مجانية سريعة (أو نربطه بدومينك الخاص)، ونسلمك رابط المشروع والملفات كاملة.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03 Pricing -->
+    <!-- 04 Pricing -->
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-header reveal-3d">
-          <span class="section-num">03</span>
+          <span class="section-num">04</span>
           <div>
             <span class="section-eyebrow">الباقات والأسعار</span>
             <h2 class="section-title">أسعار واضحة بدون رسوم مخفية</h2>
@@ -1743,34 +2448,20 @@
         </div>
 
         <div id="pricing-cards" class="pricing-grid">
-          <!-- Package 1 -->
           <div class="price-card tilt-3d reveal-3d" style="--reveal-delay:0ms">
             <h3>باقة صفحة الهبوط</h3>
             <p class="price-meta">للمتاجر، المنتجات الواحدة، وروابط البايو</p>
             <div class="price-val">450 <span>ريال</span></div>
             <div class="price-time">مدة التسليم: 2 إلى 3 أيام عمل</div>
             <ul class="price-list">
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>صفحة هبوط كاملة حتى 5 أقسام رئيسية</span>
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>متجاوبة بالكامل مع الجوال والكمبيوتر (RTL)</span>
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>ربط مباشر بأزرار واتساب والتواصل</span>
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>رفع على استضافة مجانية + تعديلان</span>
-              </li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>صفحة هبوط كاملة حتى 5 أقسام رئيسية</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>متجاوبة بالكامل مع الجوال والكمبيوتر (RTL)</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>ربط مباشر بأزرار واتساب والتواصل</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>رفع على استضافة مجانية + تعديلان</span></li>
             </ul>
             <a href="https://wa.me/966501370228?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%87%D8%A8%D9%88%D8%B7%20(450%20%D8%B1%D9%8A%D8%A7%D9%84)%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">اطلب باقة صفحة الهبوط</a>
           </div>
 
-          <!-- Package 2 Featured -->
           <div class="price-card featured tilt-3d reveal-3d" style="--reveal-delay:100ms">
             <span class="featured-badge">الأكثر طلباً</span>
             <h3>باقة المنيو الإلكتروني PWA</h3>
@@ -1778,49 +2469,24 @@
             <div class="price-val">950 <span>ريال</span></div>
             <div class="price-time">مدة التسليم: 3 إلى 5 أيام عمل</div>
             <ul class="price-list">
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>منيو تفاعلي بأقسام وبحث وتصفية سريعة</span>
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>سلة طلبات + تخصيص الإضافات والملاحظات</span>
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>تثبيت كتطبيق (PWA) على آيفون وأندرويد</span>
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>إرسال طلب مرتب على واتساب + 3 تعديلات</span>
-              </li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>منيو تفاعلي بأقسام وبحث وتصفية سريعة</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>سلة طلبات + تخصيص الإضافات والملاحظات</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>تثبيت كتطبيق (PWA) على آيفون وأندرويد</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>إرسال طلب مرتب على واتساب + 3 تعديلات</span></li>
             </ul>
             <a href="https://wa.me/966501370228?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20PWA%20(950%20%D8%B1%D9%8A%D8%A7%D9%84)%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer" class="btn btn-primary">اطلب باقة المنيو الإلكتروني</a>
           </div>
 
-          <!-- Package 3 -->
           <div class="price-card tilt-3d reveal-3d" style="--reveal-delay:200ms">
             <h3>باقة الأعمال المتكاملة</h3>
             <p class="price-meta">للعلامات التجارية والعيادات والشركات</p>
             <div class="price-val">1,650 <span>ريال</span></div>
             <div class="price-time">مدة التسليم: 5 إلى 7 أيام عمل</div>
             <ul class="price-list">
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>موقع تعريفي (3 إلى 5 صفحات) أو منيو متقدم</span>
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>مزايا إضافية عند الطلب (نقاط ولاء / QR / مزامنة)</span>
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>ربط دومينك الخاص وتهيئة SEO أساسية</span>
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                <span>تسليم كامل الملفات + 3 جولات تعديل</span>
-              </li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>موقع تعريفي (3 إلى 5 صفحات) أو منيو متقدم</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>مزايا إضافية عند الطلب (نقاط ولاء / QR / مزامنة)</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>ربط دومينك الخاص وتهيئة SEO أساسية</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>تسليم كامل الملفات + 3 جولات تعديل</span></li>
             </ul>
             <a href="https://wa.me/966501370228?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%D8%A9%20(1%2C650%20%D8%B1%D9%8A%D8%A7%D9%84)%20%D9%85%D9%86%20%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">اطلب باقة الأعمال</a>
           </div>
@@ -1879,100 +2545,87 @@
       </div>
     </section>
 
-    <!-- 04 Process -->
-    <section id="process" class="section">
-      <div class="container">
-        <div class="section-header reveal-3d">
-          <span class="section-num">04</span>
-          <div>
-            <span class="section-eyebrow">آلية العمل</span>
-            <h2 class="section-title">ثلاث خطوات واضحة حتى الإطلاق</h2>
-            <p class="section-sub">خطوات بسيطة وسريعة تضمن لك معاينة حية قبل التسليم النهائي.</p>
-          </div>
-        </div>
-
-        <div class="process-grid">
-          <div class="process-card reveal-3d" style="--reveal-delay:0ms">
-            <span class="process-num">01</span>
-            <h3>جمع البيانات</h3>
-            <p>أرسل لنا الشعار والألوان (إن وُجدت)، قائمة الأصناف أو الخدمات والأسعار، ورقم الواتساب الذي تريد استقبال الطلبات عليه.</p>
-          </div>
-          <div class="process-card reveal-3d" style="--reveal-delay:100ms">
-            <span class="process-num">02</span>
-            <h3>التصميم والمعاينة المباشرة</h3>
-            <p>نبني الصفحة أو المنيو ونرسل لك رابط معاينة مباشر تجربه بنفسك على جوالك وتطلب أي تعديلات قبل الاعتماد النهائي.</p>
-          </div>
-          <div class="process-card reveal-3d" style="--reveal-delay:200ms">
-            <span class="process-num">03</span>
-            <h3>الاعتماد والرفع المجاني</h3>
-            <p>نطبق ملاحظاتك، نرفع الموقع على استضافة مجانية سريعة (أو نربطه بدومينك الخاص)، ونسلمك رابط المشروع والملفات كاملة.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 Contact -->
+    <!-- 05 Contact + Interactive 3D Hanging Lanyard Badge -->
     <section id="contact" class="section" style="border-bottom:none;">
       <div class="container">
-        <div class="contact-card reveal-3d">
+        <div class="contact-split reveal-3d">
           <div>
             <span class="section-eyebrow">05 — تواصل معنا</span>
-            <h2>جاهز تطوّر حضور مشروعك الرقمي؟</h2>
-            <p>أرسل لنا اسم مشروعك أو رابط حسابك، ونرد عليك بالعرض المناسب وتصور مبدئي سريع خلال نفس اليوم.</p>
+            <h2 class="contact-cta-title">لنصنع لمشروعك <span class="gradient-text">حضوراً لا يُنسى</span></h2>
+            <p class="contact-cta-desc">أرسل لنا اسم مشروعك أو رابط حسابك، ونرد عليك بالعرض المناسب وتصور مبدئي سريع خلال نفس اليوم.</p>
             <a href="https://wa.me/966501370228?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D9%85%D9%86%D9%8A%D9%88%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A%20%D8%B9%D8%A8%D8%B1%20%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%A9%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
               </svg>
               <span>بدء محادثة واتساب الآن</span>
             </a>
+
+            <div class="contact-channels">
+              <a href="https://wa.me/966501370228" target="_blank" rel="noopener noreferrer" class="channel-item">
+                <span class="channel-left">
+                  <span class="channel-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.68 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.28-1.25a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.68A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="channel-label">واتساب / اتصال</span>
+                    <span class="channel-val">0501370228</span>
+                  </span>
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B8A8D9" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </a>
+
+              <a href="mailto:alalamah.alrqmia@hotmail.com" class="channel-item">
+                <span class="channel-left">
+                  <span class="channel-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                      <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="channel-label">البريد الإلكتروني</span>
+                    <span class="channel-val">alalamah.alrqmia@hotmail.com</span>
+                  </span>
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B8A8D9" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </a>
+
+              <a href="https://www.tiktok.com/@alalamah_alrqmia" target="_blank" rel="noopener noreferrer" class="channel-item">
+                <span class="channel-left">
+                  <span class="channel-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="channel-label">تيك توك</span>
+                    <span class="channel-val">@alalamah_alrqmia</span>
+                  </span>
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B8A8D9" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </a>
+            </div>
           </div>
 
-          <div class="contact-channels">
-            <a href="https://wa.me/966501370228" target="_blank" rel="noopener noreferrer" class="channel-item">
-              <span class="channel-left">
-                <span class="channel-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.68 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.28-1.25a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.68A2 2 0 0 1 22 16.92z"/>
-                  </svg>
+          <!-- 3D Hanging Lanyard Studio ID Badge -->
+          <div class="lanyard-stage">
+            <div class="lanyard-pendulum" id="lanyard-pendulum">
+              <div class="lanyard-strap" aria-hidden="true"></div>
+              <div class="lanyard-clip" aria-hidden="true"></div>
+              <div class="lanyard-badge tilt-3d" id="lanyard-badge">
+                <div class="lanyard-slot" aria-hidden="true"></div>
+                <img src="assets/logo-icon.jpg" alt="شعار العلامة الرقمية" width="84" height="84">
+                <h3 class="lanyard-name">العلامة الرقمية</h3>
+                <p class="lanyard-en">DIGITAL STUDIO</p>
+                <span class="lanyard-status">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>متاح لاستقبال مشاريع جديدة</span>
                 </span>
-                <span>
-                  <span class="channel-label">واتساب / اتصال</span>
-                  <span class="channel-val">0501370228</span>
-                </span>
-              </span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B8A8D9" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            </a>
-
-            <a href="mailto:alalamah.alrqmia@hotmail.com" class="channel-item">
-              <span class="channel-left">
-                <span class="channel-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                  </svg>
-                </span>
-                <span>
-                  <span class="channel-label">البريد الإلكتروني</span>
-                  <span class="channel-val">alalamah.alrqmia@hotmail.com</span>
-                </span>
-              </span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B8A8D9" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            </a>
-
-            <a href="https://www.tiktok.com/@alalamah_alrqmia" target="_blank" rel="noopener noreferrer" class="channel-item">
-              <span class="channel-left">
-                <span class="channel-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
-                  </svg>
-                </span>
-                <span>
-                  <span class="channel-label">تيك توك</span>
-                  <span class="channel-val">@alalamah_alrqmia</span>
-                </span>
-              </span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B8A8D9" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            </a>
+                <div class="lanyard-meta">PWA • LANDING PAGES • WEB</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1990,9 +2643,9 @@
   </footer>
 
   <script>
+    // Mobile Navigation Toggle
     const menuToggle = document.getElementById('menu-toggle');
     const mobileNav = document.getElementById('mobile-nav');
-
     if (menuToggle && mobileNav) {
       menuToggle.addEventListener('click', () => {
         const isOpen = mobileNav.classList.toggle('open');
@@ -2006,11 +2659,11 @@
       });
     }
 
+    // Pricing Cards / Table Toggle
     const cardsBtn = document.getElementById('view-cards-btn');
     const tableBtn = document.getElementById('view-table-btn');
     const cardsView = document.getElementById('pricing-cards');
     const tableView = document.getElementById('pricing-table');
-
     cardsBtn.addEventListener('click', () => {
       cardsBtn.classList.add('active');
       cardsBtn.setAttribute('aria-selected', 'true');
@@ -2019,7 +2672,6 @@
       cardsView.classList.remove('hidden');
       tableView.classList.add('hidden');
     });
-
     tableBtn.addEventListener('click', () => {
       tableBtn.classList.add('active');
       tableBtn.setAttribute('aria-selected', 'true');
@@ -2029,40 +2681,167 @@
       cardsView.classList.add('hidden');
     });
 
-    // 3D Animations & Scroll Choreography
+    // Interactive Hover-Preview Services List
+    const serviceRows = Array.from(document.querySelectorAll('.service-row'));
+    const spMedia = document.getElementById('sp-media');
+    const spImg = document.getElementById('sp-img');
+    const spTag = document.getElementById('sp-tag');
+    const spTitle = document.getElementById('sp-title');
+    const spText = document.getElementById('sp-text');
+    let swapTimer = null;
+
+    const activateServiceRow = (row) => {
+      if (row.classList.contains('active')) return;
+      serviceRows.forEach((r) => r.classList.remove('active'));
+      row.classList.add('active');
+
+      const img = row.dataset.img;
+      const bg = row.dataset.bg;
+      const tag = row.dataset.tag;
+      const title = row.dataset.title;
+      const desc = row.dataset.desc;
+
+      spMedia.classList.add('is-swapping');
+      clearTimeout(swapTimer);
+      swapTimer = setTimeout(() => {
+        spImg.src = img;
+        spMedia.style.background = bg;
+        spTag.textContent = tag;
+        spTitle.textContent = title;
+        spText.textContent = desc;
+        spMedia.classList.remove('is-swapping');
+      }, 150);
+    };
+
+    serviceRows.forEach((row) => {
+      row.addEventListener('click', () => activateServiceRow(row));
+      row.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') activateServiceRow(row);
+      });
+    });
+
+    // Motion & 3D Engine (respects prefers-reduced-motion)
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (!prefersReducedMotion) {
-      // 1) Scroll progress bar + Hero 3D parallax tiles
+      // 1) True 3D Rotating Carousel Ring (auto-spin + mouse/touch drag + subtle Y tilt)
+      const stage = document.getElementById('carousel-stage');
+      const ring = document.getElementById('carousel-ring');
+      if (stage && ring) {
+        let angle = 0;
+        let tiltX = -5;
+        let targetTiltX = -5;
+        let velocity = 0;
+        let isDragging = false;
+        let isHovering = false;
+        let dragMoved = false;
+        let startX = 0;
+        let lastX = 0;
+
+        stage.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'mouse') isHovering = true;
+        });
+        stage.addEventListener('pointerleave', () => {
+          isHovering = false;
+          targetTiltX = -5;
+        });
+        stage.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          dragMoved = false;
+          startX = e.clientX;
+          lastX = e.clientX;
+          velocity = 0;
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (isDragging) {
+            const dx = e.clientX - lastX;
+            if (Math.abs(e.clientX - startX) > 6) dragMoved = true;
+            angle += dx * 0.36;
+            velocity = dx * 0.14;
+            lastX = e.clientX;
+          } else if (isHovering && e.pointerType === 'mouse') {
+            const r = stage.getBoundingClientRect();
+            const py = (e.clientY - r.top) / Math.max(1, r.height);
+            targetTiltX = (0.5 - py) * 14;
+          }
+        });
+        window.addEventListener('pointerup', () => {
+          isDragging = false;
+        });
+        stage.querySelectorAll('a.ring-card').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            if (dragMoved) {
+              e.preventDefault();
+              dragMoved = false;
+            }
+          });
+        });
+
+        const spinLoop = () => {
+          if (!isDragging) {
+            if (Math.abs(velocity) > 0.02) {
+              angle += velocity;
+              velocity *= 0.94;
+            } else if (!isHovering) {
+              angle -= 0.18;
+            }
+          }
+          tiltX += (targetTiltX - tiltX) * 0.08;
+          ring.style.transform = `rotateX(${tiltX.toFixed(2)}deg) rotateY(${angle.toFixed(2)}deg)`;
+          requestAnimationFrame(spinLoop);
+        };
+        requestAnimationFrame(spinLoop);
+      }
+
+      // 2) Scroll Progress Bar + Hero Parallax + Scroll-Drawn SVG Path
       const progressBar = document.getElementById('scroll-progress');
       const parallaxItems = Array.from(document.querySelectorAll('[data-parallax]'));
-      let ticking = false;
+      const flowWrap = document.getElementById('flow-wrap');
+      const scrollPath = document.getElementById('scroll-path');
+      let pathLen = 0;
 
-      const updateScrollEffects = () => {
+      if (scrollPath && typeof scrollPath.getTotalLength === 'function') {
+        pathLen = scrollPath.getTotalLength();
+        scrollPath.style.strokeDasharray = String(pathLen);
+        scrollPath.style.strokeDashoffset = String(pathLen);
+      }
+
+      let ticking = false;
+      const onScrollFrame = () => {
         const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
         if (progressBar) {
-          const pct = Math.min(1, Math.max(0, scrollTop / maxScroll));
-          progressBar.style.transform = `scaleX(${pct})`;
+          progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollTop / maxScroll))})`;
         }
+
         parallaxItems.forEach((el) => {
           const speed = parseFloat(el.getAttribute('data-parallax') || '0');
-          const y = scrollTop * speed;
-          const rot = scrollTop * speed * 0.08;
-          el.style.transform = `translate3d(0, ${y}px, 0) rotate(${rot}deg)`;
+          el.style.transform = `translate3d(0, ${scrollTop * speed}px, 0) rotate(${scrollTop * speed * 0.08}deg)`;
         });
+
+        if (flowWrap && scrollPath && pathLen > 0) {
+          const rect = flowWrap.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const total = rect.height + vh * 0.45;
+          const passed = vh * 0.8 - rect.top;
+          const progress = Math.min(1, Math.max(0, passed / Math.max(1, total)));
+          scrollPath.style.strokeDashoffset = String(pathLen * (1 - progress));
+        }
+
         ticking = false;
       };
 
       window.addEventListener('scroll', () => {
         if (!ticking) {
           ticking = true;
-          requestAnimationFrame(updateScrollEffects);
+          requestAnimationFrame(onScrollFrame);
         }
       }, { passive: true });
-      updateScrollEffects();
+      window.addEventListener('resize', onScrollFrame, { passive: true });
+      onScrollFrame();
 
-      // 2) One-shot 3D scroll reveal via IntersectionObserver
+      // 3) One-shot 3D Scroll Reveals
       const revealEls = Array.from(document.querySelectorAll('.reveal-3d'));
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries, obs) => {
@@ -2072,15 +2851,12 @@
               obs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
         revealEls.forEach((el) => io.observe(el));
 
-        // Failsafe: ensure above-the-fold or delayed elements never stay hidden
         setTimeout(() => {
           revealEls.forEach((el) => {
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 1.15) {
+            if (el.getBoundingClientRect().top < window.innerHeight * 1.15) {
               el.classList.add('is-visible');
             }
           });
@@ -2089,27 +2865,23 @@
         revealEls.forEach((el) => el.classList.add('is-visible'));
       }
 
-      // 3) Interactive 3D perspective tilt + glare on fine pointers (desktop)
-      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      if (isFinePointer) {
-        const tiltCards = document.querySelectorAll('.tilt-3d');
-        tiltCards.forEach((card) => {
-          const maxTilt = card.classList.contains('hero-visual-card') ? 7 : 5;
-
+      // 4) Interactive 3D Perspective Tilt + Glare (Cards & Lanyard Badge)
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.tilt-3d').forEach((card) => {
+          const maxTilt = card.id === 'lanyard-badge' ? 14 : 5.5;
           card.addEventListener('pointermove', (e) => {
-            const rect = card.getBoundingClientRect();
-            if (!rect.width || !rect.height) return;
-            const px = (e.clientX - rect.left) / rect.width;
-            const py = (e.clientY - rect.top) / rect.height;
-            const rotateY = (px - 0.5) * (maxTilt * 2);
-            const rotateX = (0.5 - py) * (maxTilt * 2);
+            const r = card.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            const rotY = (px - 0.5) * (maxTilt * 2);
+            const rotX = (0.5 - py) * (maxTilt * 2);
 
             card.classList.add('is-tilting');
             card.style.setProperty('--mx', `${px * 100}%`);
             card.style.setProperty('--my', `${py * 100}%`);
-            card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+            card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
           });
-
           card.addEventListener('pointerleave', () => {
             card.classList.remove('is-tilting');
             card.style.transform = '';
